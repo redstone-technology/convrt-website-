@@ -9,7 +9,7 @@ export const fitness = {
     description:
       'Do people message your fitness studio and never book? Our AI replies to every Instagram, Facebook and WhatsApp message in seconds and books them into a trial. Set up in 3 days, first week free, pay only if it works.',
   },
-  cta: 'Claim 1 of 5 spots',
+  cta: 'Claim your spot',
   ctaHref: '/start?src=fitness-new-year',
   hero: {
     kicker: 'For fitness studio owners · New Year 2027',
@@ -22,7 +22,7 @@ export const fitness = {
   window: {
     title: 'Why now',
     points: [
-      { when: 'Today', what: '5 spots open' },
+      { when: 'Today', what: 'Spots open' },
       { when: '24 Dec', what: 'Last day to sign up' },
       { when: '1 Jan', what: 'Your AI is live' },
       { when: 'Late Jan', what: 'Busiest weeks of the year' },
