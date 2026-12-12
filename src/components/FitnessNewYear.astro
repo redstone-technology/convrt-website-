@@ -1,0 +1,610 @@
+---
+import HeroDemo from './HeroDemo.tsx'
+import { en } from '../i18n/en'
+import { fitness as f } from '../i18n/fitness-en'
+// Proof comes from the same real results as the homepage (a fitness business).
+const r = en.home.results
+---
+<!-- 1. Hero -->
+<section class="fx-hero">
+  <div class="wrap">
+    <p class="fx-kicker">{f.hero.kicker}</p>
+    <h1 class="fx-hero__title">
+      {f.hero.titleA}<br />
+      <span class="fx-u">{f.hero.titleB}</span>
+    </h1>
+    <p class="lede fx-hero__sub">{f.hero.sub}</p>
+    <div class="fx-hero__actions">
+      <a href={f.ctaHref} class="btn">{f.cta} <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+    <p class="fx-hero__note">{f.hero.note}</p>
+  </div>
+
+  <div class="wrap fx-window">
+    <div class="fx-window__card glass">
+      <p class="fx-window__title">{f.window.title}</p>
+      <ol class="fx-window__line">
+        {f.window.points.map((p, i) => (
+          <li class={i === 2 ? 'is-key' : i === 3 ? 'is-end' : ''}>
+            <span class="fx-dot" aria-hidden="true"></span>
+            <b class="ltr">{p.when}</b>
+            <span>{p.what}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+
+  <div class="wrap fx-scene">
+    <div class="fx-plate" dir="ltr">
+      <div class="fx-plate__stage" data-ss-fill>
+        <HeroDemo client:visible lang="en" ask={f.hero.demo.ask} reply={f.hero.demo.reply} />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Why now -->
+<section class="fx-problem">
+  <div class="wrap fx-problem__grid">
+    <h2 class="fx-problem__title">{f.problem.titleA} <span>{f.problem.titleB}</span></h2>
+    <div class="fx-problem__copy lede">
+      {f.problem.body.map((x) => <p>{x}</p>)}
+    </div>
+    <div class="fx-fact glass">
+      <span class="fx-fact__n ltr">{f.problem.fact.value}</span>
+      <p>{f.problem.fact.text}</p>
+      <cite><a href={f.problem.fact.href} rel="noopener">{f.problem.fact.cite}</a></cite>
+    </div>
+  </div>
+</section>
+
+<!-- 3. What you get -->
+<section class="fx-get" id="how">
+  <div class="wrap">
+    <h2 class="h2">{f.get.titleA}<br /><span>{f.get.titleB}</span></h2>
+    <p class="lede fx-get__sub">{f.get.sub}</p>
+    <div class="fx-get__grid">
+      <div class="fx-core">
+        <span class="fx-tag">Core</span>
+        <h3>{f.get.core.title}</h3>
+        <p>{f.get.core.body}</p>
+      </div>
+      {f.get.items.map((x) => (
+        <div class="fx-item glass">
+          <span class="fx-tag fx-tag--soft">Included</span>
+          <h3>{x.title}</h3>
+          <p>{x.body}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- 4. Proof -->
+<section class="fx-proof" id="results">
+  <div class="wrap">
+    <h2 class="h2">{f.proof.title}</h2>
+    <p class="lede fx-proof__sub">{f.proof.body}</p>
+    <div class="fx-board glass">
+      <div class="fx-board__table">
+        <div class="fx-row fx-row--head">
+          {r.table.head.map((h) => <span>{h}</span>)}
+        </div>
+        {r.table.rows.map((row, i) => (
+          <div class={`fx-row ${i === 0 ? 'is-top' : ''}`}>
+            <span>{row[0]}</span>
+            <span class="ltr">{row[1]}</span>
+            <span class="ltr fx-row__after">{row[2]}</span>
+          </div>
+        ))}
+        <p class="fx-board__note">{r.note}</p>
+      </div>
+      <div class="fx-board__side">
+        <span class="fx-board__big ltr">{r.big.value}</span>
+        <span class="fx-board__label">{r.big.label}</span>
+        <span class="fx-board__by">{r.by}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Guarantee -->
+<section class="fx-guard">
+  <div class="wrap">
+    <div class="fx-guard__card glass">
+      <h2 class="h2">{f.guarantee.title}</h2>
+      <div class="fx-guard__grid">
+        {f.guarantee.items.map((x, i) => (
+          <div class="fx-guard__item">
+            <span class="fx-guard__n">{`0${i + 1}`}</span>
+            <h3>{x.title}</h3>
+            <p>{x.body}</p>
+          </div>
+        ))}
+      </div>
+      <p class="fx-guard__small">{f.guarantee.small}</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6. How it starts -->
+<section class="fx-steps">
+  <div class="wrap">
+    <h2 class="h2">{f.steps.title}</h2>
+    <ol class="fx-steps__list">
+      {f.steps.items.map((s) => (
+        <li class="fx-step glass">
+          <span class="fx-step__n">{s.n}</span>
+          <h3>{s.title}</h3>
+          <p>{s.body}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<!-- 7. Call to action -->
+<section class="fx-final">
+  <div class="wrap">
+    <div class="fx-final__card">
+      <h2 class="h2">{f.final.title}</h2>
+      <p class="lede">{f.final.sub}</p>
+      <a href={f.ctaHref} class="btn fx-final__btn">{f.cta} <span class="arrow" aria-hidden="true">→</span></a>
+      <p class="fx-final__small">{f.final.small}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    padding-block: clamp(56px, 9vh, 110px);
+  }
+
+  /* Hero */
+  .fx-hero {
+    padding-top: clamp(110px, 14vh, 140px);
+    text-align: center;
+  }
+  .fx-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 22px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: var(--lime);
+    color: var(--charcoal);
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .fx-hero__title {
+    font-size: clamp(40px, 5.5vw, 80px);
+    line-height: 0.98;
+    letter-spacing: -0.05em;
+  }
+  .fx-u {
+    text-decoration-line: underline;
+    text-decoration-color: var(--blue);
+    text-decoration-thickness: 0.075em;
+    text-underline-offset: 0.1em;
+    text-decoration-skip-ink: none;
+  }
+  .fx-hero__sub {
+    max-width: 44ch;
+    margin: 28px auto 0;
+  }
+  .fx-hero__actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 34px;
+  }
+  .fx-hero__note {
+    margin-top: 16px;
+    color: rgba(30, 28, 33, 0.6);
+    font-size: 14px;
+  }
+
+  /* The 5-week window */
+  .fx-window {
+    margin-top: clamp(40px, 6vh, 64px);
+  }
+  .fx-window__card {
+    padding: 26px clamp(20px, 4vw, 44px) 30px;
+    border-radius: var(--r-l);
+    text-align: start;
+  }
+  .fx-window__title {
+    margin-bottom: 22px;
+    color: var(--ink-3);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .fx-window__line {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .fx-window__line::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 7px;
+    right: 7px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--hair) 0%, var(--blue) 50%, var(--blue) 92%, var(--hair) 100%);
+  }
+  .fx-window__line li {
+    position: relative;
+    display: grid;
+    gap: 4px;
+  }
+  .fx-dot {
+    width: 14px;
+    height: 14px;
+    margin-bottom: 10px;
+    border-radius: 50%;
+    background: var(--warm);
+    box-shadow: 0 0 0 2px var(--ink-3);
+  }
+  .fx-window__line b {
+    font-family: var(--display);
+    font-size: 20px;
+    letter-spacing: -0.02em;
+  }
+  .fx-window__line span:last-child {
+    color: var(--ink-2);
+    font-size: 14.5px;
+    line-height: 1.35;
+  }
+  .fx-window__line .is-key .fx-dot {
+    background: var(--blue);
+    box-shadow: 0 0 0 4px rgba(11, 118, 245, 0.2);
+  }
+  .fx-window__line .is-key b {
+    color: var(--blue-deep);
+  }
+  .fx-window__line .is-end .fx-dot {
+    background: var(--lime);
+    box-shadow: 0 0 0 2px var(--charcoal);
+  }
+
+  .fx-scene {
+    margin-top: clamp(32px, 5vh, 52px);
+  }
+  .fx-plate {
+    position: relative;
+    overflow: hidden;
+    padding: 0 clamp(16px, 4vw, 52px);
+    border-radius: var(--r-xl);
+    background-color: var(--blue);
+    background-image: var(--grain-color);
+    font-weight: 600;
+  }
+  .fx-plate__stage {
+    max-width: 980px;
+    margin-inline: auto;
+  }
+
+  /* Why now */
+  .fx-problem__grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 28px 56px;
+    align-items: start;
+  }
+  .fx-problem__title {
+    grid-column: 1 / -1;
+    font-size: clamp(34px, 4.6vw, 64px);
+    line-height: 1.02;
+    letter-spacing: -0.042em;
+  }
+  .fx-problem__title span {
+    color: rgba(30, 28, 33, 0.48);
+  }
+  .fx-problem__copy {
+    display: grid;
+    gap: 16px;
+  }
+  .fx-fact {
+    display: grid;
+    gap: 8px;
+    padding: 28px;
+  }
+  .fx-fact__n {
+    color: var(--blue);
+    font-family: var(--display);
+    font-size: 64px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+  .fx-fact p {
+    color: var(--ink-2);
+  }
+  .fx-fact cite {
+    color: var(--ink-3);
+    font-size: 13px;
+    font-style: normal;
+  }
+
+  /* What you get */
+  .fx-get__sub {
+    max-width: 48ch;
+    margin-top: 18px;
+  }
+  .fx-get__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 44px;
+  }
+  .fx-core {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: 10px;
+    padding: 32px clamp(24px, 3vw, 40px);
+    border-radius: var(--r-l);
+    background-color: var(--blue);
+    background-image: var(--grain-color);
+    color: #fff;
+  }
+  .fx-core h3 {
+    color: #fff;
+    font-size: clamp(22px, 2.2vw, 30px);
+  }
+  .fx-core p {
+    max-width: 62ch;
+    color: rgba(255, 255, 255, 0.85);
+  }
+  .fx-item {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    padding: 26px;
+    border-radius: var(--r-m);
+  }
+  .fx-item h3 {
+    font-size: 20px;
+  }
+  .fx-item p {
+    color: var(--ink-2);
+    font-size: 15.5px;
+  }
+  .fx-tag {
+    justify-self: start;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--lime);
+    color: var(--charcoal);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .fx-tag--soft {
+    background: var(--tint);
+    color: var(--blue-deep);
+  }
+
+  /* Proof */
+  .fx-proof__sub {
+    max-width: 52ch;
+    margin-top: 18px;
+  }
+  .fx-board {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    margin-top: 44px;
+    overflow: hidden;
+    border-radius: var(--r-xl);
+  }
+  .fx-board__table {
+    padding: 28px;
+  }
+  .fx-row {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 14px;
+    border-radius: 14px;
+    font-size: 16px;
+  }
+  .fx-row + .fx-row:not(.is-top) {
+    border-top: 1px solid var(--hair);
+  }
+  .fx-row--head {
+    padding-block: 6px 12px;
+    color: rgba(30, 28, 33, 0.6);
+    font-size: 13px;
+  }
+  .fx-row.is-top {
+    background: rgba(255, 255, 255, 0.85);
+    box-shadow: var(--lift-s);
+    font-weight: 600;
+  }
+  .fx-row.is-top + .fx-row {
+    border-top: 0;
+  }
+  .fx-row__after {
+    color: var(--blue-deep);
+    font-weight: 600;
+  }
+  .fx-board__note {
+    margin-top: 16px;
+    padding-inline: 14px;
+    color: rgba(30, 28, 33, 0.55);
+    font-size: 12.5px;
+  }
+  .fx-board__side {
+    display: grid;
+    align-content: center;
+    gap: 8px;
+    padding: 36px;
+    background-color: var(--blue);
+    background-image: var(--grain-color);
+    color: #fff;
+  }
+  .fx-board__big {
+    font-family: var(--display);
+    font-size: 72px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+  .fx-board__label {
+    font-size: 17px;
+    line-height: 1.35;
+  }
+  .fx-board__by {
+    margin-top: 10px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 13px;
+  }
+
+  /* Guarantee */
+  .fx-guard__card {
+    padding: clamp(28px, 4vw, 52px);
+    border-radius: var(--r-xl);
+  }
+  .fx-guard__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .fx-guard__item {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    padding: 26px;
+    border-radius: var(--r-m);
+    background: rgba(255, 255, 255, 0.7);
+    box-shadow: 0 0 0 1px var(--edge-out);
+  }
+  .fx-guard__n {
+    color: var(--blue);
+    font-family: var(--display);
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .fx-guard__item p {
+    color: var(--ink-2);
+  }
+  .fx-guard__small {
+    margin-top: 18px;
+    color: var(--ink-3);
+    font-size: 13.5px;
+  }
+
+  /* How it starts */
+  .fx-steps__list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 40px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .fx-step {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    padding: 26px;
+    border-radius: var(--r-m);
+  }
+  .fx-step__n {
+    color: var(--blue);
+    font-family: var(--display);
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .fx-step h3 {
+    font-size: 20px;
+  }
+  .fx-step p {
+    color: var(--ink-2);
+    font-size: 15.5px;
+  }
+
+  /* Final call to action */
+  .fx-final__card {
+    display: grid;
+    justify-items: center;
+    gap: 18px;
+    padding: clamp(40px, 6vw, 80px) 24px;
+    border-radius: var(--r-xl);
+    background-color: var(--charcoal);
+    background-image: var(--grain-color);
+    text-align: center;
+  }
+  .fx-final__card .h2 {
+    color: #fff;
+  }
+  .fx-final__card .lede {
+    color: rgba(255, 255, 255, 0.78);
+  }
+  .fx-final__btn {
+    margin-top: 10px;
+    background: var(--lime);
+    color: var(--charcoal);
+  }
+  .fx-final__btn:hover {
+    background: #def65f;
+  }
+  .fx-final__small {
+    max-width: 46ch;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 13.5px;
+  }
+
+  @media (max-width: 980px) {
+    .fx-get__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .fx-steps__list {
+      grid-template-columns: 1fr 1fr;
+    }
+    .fx-board {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 720px) {
+    .fx-problem__grid,
+    .fx-get__grid,
+    .fx-guard__grid,
+    .fx-steps__list {
+      grid-template-columns: 1fr;
+    }
+    .fx-window__line {
+      grid-template-columns: 1fr 1fr;
+      row-gap: 22px;
+    }
+    .fx-window__line::before {
+      display: none;
+    }
+    .fx-board__table {
+      padding: 16px;
+    }
+    .fx-row {
+      grid-template-columns: 1.4fr 0.8fr 0.8fr;
+      padding: 12px 8px;
+      font-size: 14.5px;
+    }
+    .fx-board__big {
+      font-size: 56px;
+    }
+    .fx-scene {
+      width: calc(100% - 20px);
+    }
+    .fx-plate {
+      padding: 0;
+      border-radius: 34px;
+    }
+  }
+</style>

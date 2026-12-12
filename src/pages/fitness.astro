@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro'
+import FitnessNewYear from '../components/FitnessNewYear.astro'
+import { en as t } from '../i18n/en'
+import { fitness } from '../i18n/fitness-en'
+---
+<Base t={t} enPath="/fitness" hasAlt={false} title={fitness.meta.title} description={fitness.meta.description}>
+  <FitnessNewYear />
+</Base>
