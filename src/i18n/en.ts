@@ -129,7 +129,7 @@ export const en = {
     ],
   },
   footer: {
-    about: 'Convrt is part of Redstone Technology, Doha, Qatar.',
+    about: 'Convrt is part of Redstone Technology.',
     legal: 'Custom software development, and software maintenance and support.',
     privacy: 'Privacy',
     terms: 'Terms',
