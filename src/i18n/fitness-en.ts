@@ -81,8 +81,8 @@ export const fitness = {
     ],
   },
   final: {
-    title: 'Only 5 spots for January.',
+    title: 'Only a few spots for January.',
     sub: 'Sign up by 24 December to be ready on 1 January.',
-    small: 'We set up each studio by hand, so we can only take 5.',
+    small: 'We set up each studio by hand, so spots are limited.',
   },
 }
