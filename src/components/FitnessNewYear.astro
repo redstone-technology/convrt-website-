@@ -81,7 +81,27 @@ const r = en.home.results
   </div>
 </section>
 
-<!-- 4. Proof -->
+
+
+
+<!-- 4. How it works -->
+<section class="fx-steps">
+  <div class="wrap">
+    <h2 class="h2">{f.steps.title}</h2>
+    <ol class="fx-steps__list">
+      {f.steps.items.map((s) => (
+        <li class="fx-step glass">
+          <span class="fx-step__n">{s.n}</span>
+          <h3>{s.title}</h3>
+          <p>{s.body}</p>
+        </li>
+      ))}
+    </ol>
+    <a href={f.ctaHref} class="btn fx-steps__btn">{f.cta} <span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<!-- 5. Proof -->
 <section class="fx-proof" id="results">
   <div class="wrap">
     <h2 class="h2">{f.proof.title}</h2>
@@ -109,14 +129,14 @@ const r = en.home.results
   </div>
 </section>
 
-<!-- 5. Guarantee -->
+<!-- 6. The offer -->
 <section class="fx-guard">
   <div class="wrap">
     <div class="fx-guard__card glass">
       <h2 class="h2">{f.guarantee.title}</h2>
       <div class="fx-guard__grid">
         {f.guarantee.items.map((x, i) => (
-          <div class="fx-guard__item">
+          <div class={`fx-guard__item${x.key ? ' fx-guard__item--key' : ''}`}>
             <span class="fx-guard__n">{`0${i + 1}`}</span>
             <h3>{x.title}</h3>
             <p>{x.body}</p>
@@ -128,23 +148,22 @@ const r = en.home.results
   </div>
 </section>
 
-<!-- 6. How it starts -->
-<section class="fx-steps">
+<!-- 7. Questions -->
+<section class="fx-faq">
   <div class="wrap">
-    <h2 class="h2">{f.steps.title}</h2>
-    <ol class="fx-steps__list">
-      {f.steps.items.map((s) => (
-        <li class="fx-step glass">
-          <span class="fx-step__n">{s.n}</span>
-          <h3>{s.title}</h3>
-          <p>{s.body}</p>
-        </li>
+    <h2 class="h2">{f.faq.title}</h2>
+    <div class="fx-faq__list">
+      {f.faq.items.map((q) => (
+        <details class="fx-faq__item glass">
+          <summary>{q.q}</summary>
+          <p>{q.a}</p>
+        </details>
       ))}
-    </ol>
+    </div>
   </div>
 </section>
 
-<!-- 7. Call to action -->
+<!-- 8. Call to action -->
 <section class="fx-final">
   <div class="wrap">
     <div class="fx-final__card">
@@ -505,7 +524,7 @@ const r = en.home.results
   /* How it starts */
   .fx-steps__list {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 16px;
     margin: 40px 0 0;
     padding: 0;
@@ -530,6 +549,59 @@ const r = en.home.results
   .fx-step p {
     color: var(--ink-2);
     font-size: 15.5px;
+  }
+
+  .fx-steps__btn {
+    margin-top: 28px;
+  }
+  .fx-guard__item--key {
+    background: var(--lime);
+    box-shadow: none;
+  }
+  .fx-guard__item--key p {
+    color: var(--ink);
+  }
+
+  /* Questions */
+  .fx-faq__list {
+    display: grid;
+    gap: 12px;
+    margin-top: 32px;
+    max-width: 820px;
+  }
+  .fx-faq__item {
+    padding: 0;
+    border-radius: var(--r-m);
+  }
+  .fx-faq__item summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 22px 26px;
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--display);
+    font-size: 19px;
+    font-weight: 600;
+  }
+  .fx-faq__item summary::-webkit-details-marker {
+    display: none;
+  }
+  .fx-faq__item summary::after {
+    content: '+';
+    color: var(--blue);
+    font-size: 26px;
+    line-height: 1;
+    transition: transform 0.2s var(--ease);
+  }
+  .fx-faq__item[open] summary::after {
+    transform: rotate(45deg);
+  }
+  .fx-faq__item p {
+    margin: 0;
+    padding: 0 26px 24px;
+    color: var(--ink-2);
   }
 
   /* Final call to action */
@@ -568,7 +640,7 @@ const r = en.home.results
       grid-template-columns: 1fr 1fr;
     }
     .fx-steps__list {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr;
     }
     .fx-board {
       grid-template-columns: 1fr;
