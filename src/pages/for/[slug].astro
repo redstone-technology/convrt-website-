@@ -43,7 +43,7 @@ const wa = WHATSAPP
       </div>
 
       <div class="gift__cardwrap">
-        <svg class="gift__ribbon gift__ribbon--card" viewBox="0 0 2400 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 Q 300 20 600 120 T 1200 120 T 1800 120 T 2400 120" /></svg>
+        <svg class="gift__ribbon gift__ribbon--card" viewBox="0 0 2400 200" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 120 Q 300 20 600 120 T 1200 120 T 1800 120 T 2400 120" /></svg>
       <div class="gift__card glass">
         <div class="gift__letter">
           {g.finding && <p>{g.finding}</p>}
@@ -62,6 +62,23 @@ const wa = WHATSAPP
     </div>
   </section>
 </Base>
+
+<script>
+  const ribbon = document.querySelector<SVGElement>('.gift__ribbon--card')
+  if (ribbon && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    ribbon.classList.add('is-ready')
+    const seen = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          ribbon.classList.add('is-drawn')
+          seen.disconnect()
+        }
+      },
+      { threshold: 0.35 },
+    )
+    seen.observe(ribbon.parentElement!)
+  }
+</script>
 
 <style>
   /* One grain texture that scrolls with the page, so the background never splits. */
@@ -125,7 +142,22 @@ const wa = WHATSAPP
     margin-left: -50vw;
     overflow: visible;
     pointer-events: none;
-    animation: gift-flow 22s linear infinite;
+    animation: gift-flow 22s linear 3.6s infinite;
+  }
+  /* Drawn in, left to right, when the card comes into view. */
+  .gift__ribbon.is-ready path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 3.6s cubic-bezier(0.45, 0, 0.25, 1);
+  }
+  .gift__ribbon.is-ready {
+    animation-play-state: paused;
+  }
+  .gift__ribbon.is-drawn path {
+    stroke-dashoffset: 0;
+  }
+  .gift__ribbon.is-drawn {
+    animation-play-state: running;
   }
   .gift__ribbon path {
     fill: none;
