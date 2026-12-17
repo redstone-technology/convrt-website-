@@ -1,0 +1,183 @@
+---
+import Base from '../../layouts/Base.astro'
+import { en as t } from '../../i18n/en'
+import { gifts, type Gift } from '../../i18n/gifts'
+
+export function getStaticPaths() {
+  return gifts.map((g) => ({ params: { slug: g.slug }, props: { g } }))
+}
+const { g } = Astro.props as { g: Gift }
+const isYouTube = /^[\w-]{11}$/.test(g.video)
+const wa = g.whatsapp
+  ? `https://wa.me/${g.whatsapp}?text=${encodeURIComponent(`Hi Eltayeb, it's ${g.name} from ${g.business}. I got the box.`)}`
+  : '#'
+---
+<Base t={t} enPath={`/for/${g.slug}`} hasAlt={false} nav={false} noindex title={`For ${g.name} at ${g.business} | Convrt`} description={`A short video for ${g.business}.`}>
+  <section class="gift">
+    <div class="wrap">
+      <div class="gift__card glass">
+        {g.sample && <span class="gift__sample">Sample page</span>}
+        <svg class="gift__mark" viewBox="0 0 100 100" aria-hidden="true"><path fill="#0A6CFF" d="M72.96 9.37L43.06 15.46L46.42 33.25L26.57 10.61L16.28 37.56L32.06 44.06L1.92 48.79L22.55 71.84L35.85 60.19L26.51 88.98L56.35 84.43L53.46 66.10L74.50 90.57L85.61 59.60L67.58 53.75L98.02 46.90L77.87 25.03L64.33 37.26Z" /></svg>
+        <h1 class="h2">Hi {g.name}, this one's for {g.business}.</h1>
+
+        <div class="gift__video">
+          {isYouTube ? (
+            <iframe src={`https://www.youtube-nocookie.com/embed/${g.video}?rel=0&playsinline=1`} title={`A video for ${g.business}`} allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          ) : g.video ? (
+            <video src={g.video} controls playsinline preload="metadata"></video>
+          ) : (
+            <div class="gift__ph">
+              <span class="gift__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" /></svg></span>
+              <span>Your 60-second video goes here</span>
+            </div>
+          )}
+        </div>
+
+        <div class="gift__text">
+          {g.finding && <p class="gift__finding">{g.finding}</p>}
+          <p>Messages like that turn into members at another studio. We make sure every one gets a reply in seconds, in English or Arabic, and a follow-up until they book. Your team only steps in when it matters.</p>
+        </div>
+
+        <a href={wa} class="btn gift__btn" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /></svg>
+          Message me on WhatsApp
+        </a>
+        <p class="gift__sign">Eltayeb, founder of Convrt, part of Redstone Technology</p>
+
+        <svg class="gift__wave" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 150 C 220 70, 420 70, 620 120 S 1000 190, 1200 90" />
+        </svg>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .gift {
+    padding: clamp(24px, 6vh, 72px) 0 clamp(40px, 8vh, 90px);
+  }
+  .gift__card {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    justify-items: center;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: clamp(44px, 6vw, 72px) clamp(18px, 4vw, 56px) clamp(140px, 14vw, 190px);
+    border-radius: var(--r-xl);
+    text-align: center;
+  }
+  .gift__sample {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--lime);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .gift__mark {
+    width: 52px;
+    height: 52px;
+    margin-bottom: 20px;
+  }
+  .gift__card .h2 {
+    max-width: 18ch;
+  }
+  .gift__video {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin: 32px 0 28px;
+    border-radius: var(--r-l, 24px);
+    overflow: hidden;
+    background: #1e1c21;
+    box-shadow: 0 24px 60px -24px rgba(30, 28, 33, 0.45);
+  }
+  .gift__video iframe,
+  .gift__video video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .gift__ph {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 14px;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 15px;
+  }
+  .gift__play {
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: var(--blue);
+    color: #fff;
+  }
+  .gift__play svg {
+    width: 30px;
+    height: 30px;
+    margin-left: 4px;
+  }
+  .gift__text {
+    display: grid;
+    gap: 14px;
+    max-width: 56ch;
+    color: var(--ink-2);
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  .gift__text p {
+    margin: 0;
+  }
+  .gift__finding {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .gift__btn {
+    margin-top: 30px;
+    gap: 10px;
+  }
+  .gift__btn svg {
+    width: 18px;
+    height: 18px;
+  }
+  .gift__sign {
+    margin-top: 14px;
+    color: rgba(30, 28, 33, 0.6);
+    font-size: 14px;
+  }
+  .gift__wave {
+    position: absolute;
+    left: -2%;
+    bottom: -10px;
+    width: 104%;
+    height: clamp(110px, 13vw, 170px);
+    filter: blur(18px);
+    pointer-events: none;
+  }
+  .gift__wave path {
+    fill: none;
+    stroke: var(--blue);
+    stroke-width: 46;
+    stroke-linecap: round;
+    opacity: 0.55;
+  }
+  @media (max-width: 720px) {
+    .gift__video {
+      margin: 24px 0 22px;
+      border-radius: 18px;
+    }
+    .gift__btn {
+      width: 100%;
+    }
+  }
+</style>

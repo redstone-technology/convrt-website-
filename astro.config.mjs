@@ -13,6 +13,6 @@ export default defineConfig({
     react(),
     // The Arabic pages (/ar) are served at ar.convrt.qa, so they stay out of
     // convrt.qa's sitemap.
-    sitemap({ filter: (page) => !page.includes('/api/') && !/\/ar(\/|$)/.test(new URL(page).pathname) }),
+    sitemap({ filter: (page) => !page.includes('/api/') && !page.includes('/for/') && !/\/ar(\/|$)/.test(new URL(page).pathname) }),
   ],
 })

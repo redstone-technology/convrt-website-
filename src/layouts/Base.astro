@@ -13,10 +13,12 @@ interface Props {
   /** False for pages that exist only in one language (legal pages). */
   hasAlt?: boolean
   nav?: boolean
+  /** True for private pages (like gift pages) that search engines should not list. */
+  noindex?: boolean
   jsonLd?: Record<string, unknown>
 }
 
-const { t, title = t.meta.title, description = t.meta.description, enPath, hasAlt = true, nav = true, jsonLd } = Astro.props
+const { t, title = t.meta.title, description = t.meta.description, enPath, hasAlt = true, nav = true, noindex = false, jsonLd } = Astro.props
 const site = 'https://convrt.qa'
 // English lives at convrt.qa; the Arabic site at ar.convrt.qa (served from /ar).
 const canonical = t.lang === 'ar' ? new URL(enPath, 'https://ar.convrt.qa').href : new URL(enPath, site).href
@@ -39,7 +41,7 @@ const org = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex, nofollow" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#F4F3F1" />
     <meta property="og:type" content="website" />
