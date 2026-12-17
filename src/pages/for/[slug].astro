@@ -27,7 +27,6 @@ const wa = WHATSAPP
         <h1 class="gift__hi"><span>{fill(c.hi)}</span></h1>
 
         <div class="gift__stage">
-          <svg class="gift__ribbon gift__ribbon--video" viewBox="0 0 2400 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 Q 300 20 600 120 T 1200 120 T 1800 120 T 2400 120" /></svg>
         <div class="gift__video">
           {isYouTube ? (
             <iframe src={`https://www.youtube-nocookie.com/embed/${g.video}?rel=0&playsinline=1`} title={fill(c.description)} allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
@@ -126,11 +125,6 @@ const wa = WHATSAPP
     stroke: #0a6cff;
     stroke-width: 54;
     vector-effect: non-scaling-stroke;
-  }
-  .gift__ribbon--video {
-    top: 50%;
-    margin-top: -75px;
-    animation-direction: reverse;
   }
   .gift__ribbon--card {
     bottom: 40px;
@@ -255,10 +249,7 @@ const wa = WHATSAPP
     .gift__ribbon {
       height: 110px;
     }
-    .gift__ribbon--video {
-      margin-top: -55px;
-    }
-    .gift__ribbon--card {
+      .gift__ribbon--card {
       bottom: 10px;
     }
     .gift__video {
