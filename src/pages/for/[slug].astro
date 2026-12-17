@@ -27,10 +27,7 @@ const wa = WHATSAPP
         <h1 class="gift__hi"><span>{fill(c.hi)}</span></h1>
 
         <div class="gift__stage">
-          <svg class="gift__swoosh" viewBox="0 0 1600 600" preserveAspectRatio="none" aria-hidden="true">
-            <path class="gift__glow" d="M-60 600 C 200 560, 300 470, 520 380 S 1100 260, 1660 40" />
-            <path class="gift__doodle" pathLength="1" d="M0 560 C 150 575, 260 520, 340 470 C 600 300, 1000 330, 1250 170 C 1330 120, 1420 70, 1470 110 C 1510 145, 1450 190, 1410 150 C 1380 118, 1450 60, 1600 50" />
-          </svg>
+          <svg class="gift__ribbon gift__ribbon--video" viewBox="0 0 2400 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 Q 300 20 600 120 T 1200 120 T 1800 120 T 2400 120" /></svg>
         <div class="gift__video">
           {isYouTube ? (
             <iframe src={`https://www.youtube-nocookie.com/embed/${g.video}?rel=0&playsinline=1`} title={fill(c.description)} allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
@@ -46,6 +43,8 @@ const wa = WHATSAPP
         </div>
       </div>
 
+      <div class="gift__cardwrap">
+        <svg class="gift__ribbon gift__ribbon--card" viewBox="0 0 2400 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 Q 300 20 600 120 T 1200 120 T 1800 120 T 2400 120" /></svg>
       <div class="gift__card glass">
         <div class="gift__letter">
           {g.finding && <p>{g.finding}</p>}
@@ -58,9 +57,8 @@ const wa = WHATSAPP
           {WHATSAPP ? c.cta : c.ctaFallback}
         </a>
 
-        <svg class="gift__wave" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 150 C 220 70, 420 70, 620 120 S 1000 190, 1200 90" />
-        </svg>
+
+      </div>
       </div>
     </div>
   </section>
@@ -112,66 +110,48 @@ const wa = WHATSAPP
   .gift {
     overflow-x: clip;
   }
-  .gift__swoosh {
+  .gift__ribbon {
     position: absolute;
     left: 50%;
-    top: -30%;
-    width: 100vw;
-    height: 160%;
-    transform: translateX(-50%);
+    width: 200vw;
+    max-width: none;
+    height: 150px;
+    margin-left: -50vw;
     overflow: visible;
     pointer-events: none;
+    animation: gift-flow 22s linear infinite;
   }
-  .gift__glow {
+  .gift__ribbon path {
     fill: none;
-    stroke: var(--blue);
-    stroke-width: 70;
-    stroke-linecap: round;
-    opacity: 0.45;
-    filter: blur(22px);
-    transform-origin: 50% 50%;
-    animation: gift-drift 9s ease-in-out infinite alternate;
-  }
-  .gift__doodle {
-    fill: none;
-    stroke: var(--blue);
-    stroke-width: 7;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
+    stroke: #0a6cff;
+    stroke-width: 54;
     vector-effect: non-scaling-stroke;
-    animation:
-      gift-draw 2.2s 0.3s cubic-bezier(0.65, 0, 0.35, 1) forwards,
-      gift-float 7s 2.5s ease-in-out infinite alternate;
   }
-  @keyframes gift-draw {
+  .gift__ribbon--video {
+    top: 50%;
+    margin-top: -75px;
+    animation-direction: reverse;
+  }
+  .gift__ribbon--card {
+    bottom: 40px;
+    z-index: 0;
+    animation-duration: 26s;
+  }
+  @keyframes gift-flow {
     to {
-      stroke-dashoffset: 0;
-    }
-  }
-  @keyframes gift-drift {
-    0% {
-      transform: translate(-2%, 2%) scaleY(0.92);
-    }
-    100% {
-      transform: translate(2%, -3%) scaleY(1.08);
-    }
-  }
-  @keyframes gift-float {
-    0% {
-      transform: translateY(0);
-    }
-    100% {
-      transform: translateY(-14px);
+      transform: translateX(-100vw);
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .gift__glow,
-    .gift__doodle {
+    .gift__ribbon {
       animation: none;
-      stroke-dashoffset: 0;
     }
+  }
+  .gift__cardwrap {
+    position: relative;
+  }
+  .gift__cardwrap .gift__card {
+    z-index: 1;
   }
   .gift__video {
     position: relative;
@@ -268,25 +248,18 @@ const wa = WHATSAPP
     width: 18px;
     height: 18px;
   }
-  .gift__wave {
-    position: absolute;
-    left: -2%;
-    bottom: -10px;
-    width: 104%;
-    height: clamp(110px, 13vw, 170px);
-    filter: blur(18px);
-    pointer-events: none;
-  }
-  .gift__wave path {
-    fill: none;
-    stroke: var(--blue);
-    stroke-width: 46;
-    stroke-linecap: round;
-    opacity: 0.55;
-  }
   @media (max-width: 720px) {
     .gift__stage {
       margin: 22px 0 28px;
+    }
+    .gift__ribbon {
+      height: 110px;
+    }
+    .gift__ribbon--video {
+      margin-top: -55px;
+    }
+    .gift__ribbon--card {
+      bottom: 10px;
     }
     .gift__video {
       border-radius: 18px;
