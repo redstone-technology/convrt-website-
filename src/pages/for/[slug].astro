@@ -43,7 +43,7 @@ const wa = WHATSAPP
       </div>
 
       <div class="gift__cardwrap">
-        <svg class="gift__ribbon gift__ribbon--card" viewBox="0 0 2400 200" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 120 Q 300 20 600 120 T 1200 120 T 1800 120 T 2400 120" /></svg>
+        <svg class="gift__ribbon" viewBox="0 0 1600 800" aria-hidden="true"><path pathLength="1" stroke-width="74" d="M-900 540 C -600 450, -380 690, -90 640 C 200 590, 380 520, 640 565 S 1000 700, 1240 620 S 1500 480, 1700 550 S 2100 700, 2500 600" /></svg>
       <div class="gift__card glass">
         <div class="gift__letter">
           {g.finding && <p>{g.finding}</p>}
@@ -64,7 +64,7 @@ const wa = WHATSAPP
 </Base>
 
 <script>
-  const ribbon = document.querySelector<SVGElement>('.gift__ribbon--card')
+  const ribbon = document.querySelector<SVGElement>('.gift__ribbon')
   if (ribbon && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
     ribbon.classList.add('is-ready')
     const seen = new IntersectionObserver(
@@ -74,9 +74,9 @@ const wa = WHATSAPP
           seen.disconnect()
         }
       },
-      { threshold: 0.35 },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
     )
-    seen.observe(ribbon.parentElement!)
+    seen.observe(ribbon)
   }
 </script>
 
@@ -107,7 +107,7 @@ const wa = WHATSAPP
     justify-items: center;
     max-width: 640px;
     margin: 0 auto;
-    padding: clamp(32px, 5vw, 52px) clamp(22px, 4vw, 48px) clamp(130px, 13vw, 170px);
+    padding: clamp(32px, 5vw, 52px) clamp(22px, 4vw, 48px) clamp(170px, 17vw, 216px);
     border-radius: var(--r-xl);
   }
   .gift__sample {
@@ -133,52 +133,31 @@ const wa = WHATSAPP
   .gift {
     overflow-x: clip;
   }
+  /* The Leadish closing ribbon, in Convrt blue: drawn in once, then still. */
   .gift__ribbon {
     position: absolute;
     left: 50%;
-    width: 200vw;
+    bottom: -96px;
+    z-index: 0;
+    width: 1560px;
     max-width: none;
-    height: 150px;
-    margin-left: -50vw;
     overflow: visible;
     pointer-events: none;
-    animation: gift-flow 22s linear 3.6s infinite;
-  }
-  /* Drawn in, left to right, when the card comes into view. */
-  .gift__ribbon.is-ready path {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    transition: stroke-dashoffset 3.6s cubic-bezier(0.45, 0, 0.25, 1);
-  }
-  .gift__ribbon.is-ready {
-    animation-play-state: paused;
-  }
-  .gift__ribbon.is-drawn path {
-    stroke-dashoffset: 0;
-  }
-  .gift__ribbon.is-drawn {
-    animation-play-state: running;
+    transform: translateX(-50%);
   }
   .gift__ribbon path {
     fill: none;
     stroke: #0a6cff;
-    stroke-width: 54;
-    vector-effect: non-scaling-stroke;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
-  .gift__ribbon--card {
-    bottom: 40px;
-    z-index: 0;
-    animation-duration: 26s;
+  .gift__ribbon.is-ready path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 2.6s cubic-bezier(0.5, 0, 0.1, 1) 0.25s;
   }
-  @keyframes gift-flow {
-    to {
-      transform: translateX(-100vw);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .gift__ribbon {
-      animation: none;
-    }
+  .gift__ribbon.is-drawn path {
+    stroke-dashoffset: 0;
   }
   .gift__cardwrap {
     position: relative;
@@ -281,21 +260,28 @@ const wa = WHATSAPP
     width: 18px;
     height: 18px;
   }
+  @media (max-width: 900px) {
+    .gift__ribbon {
+      width: 1240px;
+      bottom: -74px;
+    }
+  }
   @media (max-width: 720px) {
     .gift__stage {
       margin: 22px 0 28px;
     }
-    .gift__ribbon {
-      height: 110px;
-    }
-      .gift__ribbon--card {
-      bottom: 10px;
-    }
-    .gift__video {
+      .gift__video {
       border-radius: 18px;
     }
     .gift__btn {
       width: 100%;
+    }
+    .gift__ribbon {
+      width: 1100px;
+      bottom: -6px;
+    }
+    .gift__card {
+      padding-bottom: 210px;
     }
   }
 </style>
