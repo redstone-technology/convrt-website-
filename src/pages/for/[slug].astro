@@ -34,11 +34,12 @@ const wa = g.whatsapp
         </div>
 
         <div class="gift__text">
-          {g.finding && (
-            <p class="gift__finding">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
-              <span>{g.finding}</span>
-            </p>
+          {g.stat && (
+            <div class="gift__problem">
+              <p class="gift__label">What we found</p>
+              <p class="gift__stat">{g.stat}</p>
+              <p class="gift__stattext">{g.statText}</p>
+            </div>
           )}
           <p class="gift__lead">What we'd change:</p>
           <ul class="gift__list">
@@ -148,28 +149,30 @@ const wa = g.whatsapp
   .gift__text p {
     margin: 0;
   }
-  .gift__finding {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
+  .gift__problem {
+    display: grid;
+    gap: 4px;
     width: 100%;
-    padding: 16px 18px;
+    padding: 18px 20px;
     border-radius: 18px;
     background: rgba(255, 255, 255, 0.7);
-    color: var(--ink);
-    font-size: 18px;
-    font-weight: 600;
-    line-height: 1.45;
   }
-  .gift__finding svg {
-    flex: none;
-    width: 22px;
-    height: 22px;
-    margin-top: 2px;
-    fill: none;
-    stroke: var(--blue);
-    stroke-width: 2;
-    stroke-linecap: round;
+  .gift__label {
+    color: var(--ink-3, rgba(30, 28, 33, 0.6));
+    font-size: 14px;
+  }
+  .gift__stat {
+    font-family: var(--display);
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: #d8342a;
+  }
+  .gift__stattext {
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.45;
   }
   .gift__lead {
     color: var(--ink-2);
