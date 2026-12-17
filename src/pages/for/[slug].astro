@@ -64,6 +64,13 @@ const wa = WHATSAPP
 </Base>
 
 <style>
+  /* One grain texture that scrolls with the page, so the background never splits. */
+  :global(body:has(.gift)) {
+    background-image: var(--grain-page);
+  }
+  :global(body:has(.gift) .grain) {
+    display: none;
+  }
   .gift {
     padding: clamp(24px, 6vh, 72px) 0 clamp(40px, 8vh, 90px);
   }
