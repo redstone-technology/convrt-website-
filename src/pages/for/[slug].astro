@@ -18,7 +18,7 @@ const wa = g.whatsapp
       <div class="gift__card glass">
         {g.sample && <span class="gift__sample">Sample page</span>}
         <svg class="gift__mark" viewBox="0 0 100 100" aria-hidden="true"><path fill="#0A6CFF" d="M72.96 9.37L43.06 15.46L46.42 33.25L26.57 10.61L16.28 37.56L32.06 44.06L1.92 48.79L22.55 71.84L35.85 60.19L26.51 88.98L56.35 84.43L53.46 66.10L74.50 90.57L85.61 59.60L67.58 53.75L98.02 46.90L77.87 25.03L64.33 37.26Z" /></svg>
-        <h1 class="h2">Hi {g.name}, this one's for {g.business}.</h1>
+        <h1 class="gift__hi"><span>Hi {g.name},</span></h1>
 
         <div class="gift__video">
           {isYouTube ? (
@@ -33,27 +33,18 @@ const wa = g.whatsapp
           )}
         </div>
 
-        <div class="gift__text">
-          {g.stat && (
-            <div class="gift__problem">
-              <p class="gift__label">What we found</p>
-              <p class="gift__stat">{g.stat}</p>
-              <p class="gift__stattext">{g.statText}</p>
-            </div>
-          )}
-          <p class="gift__lead">What we'd change:</p>
-          <ul class="gift__list">
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Replies in seconds, 24/7</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Follow-ups until they book</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>More sessions booked</li>
-          </ul>
+        <div class="gift__letter">
+          {g.finding && <p>{g.finding}</p>}
+          <p>That's not your team's fault. Messages come in at night and while everyone is busy. But a new customer won't wait that long. They book somewhere else.</p>
+          <p>We fix that. Every message gets a reply in seconds, day and night, and a follow-up until they book. Your team only steps in when it matters.</p>
+          <p>If that sounds useful, message me. I'd love to show you what it would look like for {g.business}.</p>
+          <p class="gift__sig">Eltayeb<span>Founder of Convrt, part of Redstone Technology</span></p>
         </div>
 
         <a href={wa} class="btn gift__btn" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /></svg>
           Message me on WhatsApp
         </a>
-        <p class="gift__sign">Eltayeb, founder of Convrt, part of Redstone Technology</p>
 
         <svg class="gift__wave" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
           <path d="M0 150 C 220 70, 420 70, 620 120 S 1000 190, 1200 90" />
@@ -92,9 +83,6 @@ const wa = g.whatsapp
     width: 52px;
     height: 52px;
     margin-bottom: 20px;
-  }
-  .gift__card .h2 {
-    max-width: 18ch;
   }
   .gift__video {
     position: relative;
@@ -138,73 +126,46 @@ const wa = g.whatsapp
     height: 30px;
     margin-left: 4px;
   }
-  .gift__text {
-    display: grid;
-    justify-items: start;
-    gap: 18px;
-    width: 100%;
-    max-width: 460px;
-    text-align: left;
-  }
-  .gift__text p {
+  .gift__hi {
     margin: 0;
-  }
-  .gift__problem {
-    display: grid;
-    gap: 4px;
-    width: 100%;
-    padding: 18px 20px;
-    border-radius: 18px;
-    background: rgba(255, 255, 255, 0.7);
-  }
-  .gift__label {
-    color: var(--ink-3, rgba(30, 28, 33, 0.6));
-    font-size: 14px;
-  }
-  .gift__stat {
     font-family: var(--display);
-    font-size: 44px;
+    font-size: clamp(40px, 7vw, 60px);
     font-weight: 700;
     line-height: 1.05;
     letter-spacing: -0.02em;
-    color: #d8342a;
   }
-  .gift__stattext {
-    color: var(--ink);
-    font-size: 17px;
-    line-height: 1.45;
+  .gift__hi span {
+    padding: 0 0.12em;
+    background: linear-gradient(transparent 12%, rgba(30, 28, 33, 0.1) 12%, rgba(30, 28, 33, 0.1) 92%, transparent 92%);
   }
-  .gift__lead {
-    color: var(--ink-2);
-    font-size: 17px;
-  }
-  .gift__list {
+  .gift__letter {
     display: grid;
-    gap: 12px;
-    margin: -6px 0 0;
-    padding: 0;
-    list-style: none;
-  }
-  .gift__list li {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+    gap: 22px;
+    width: 100%;
+    max-width: 520px;
+    text-align: left;
+    color: #3a3936;
     font-size: 19px;
     font-weight: 600;
-    line-height: 1.35;
+    line-height: 1.6;
   }
-  .gift__list svg {
-    flex: none;
-    width: 26px;
-    height: 26px;
-    padding: 5px;
-    border-radius: 50%;
-    background: var(--blue);
-    fill: none;
-    stroke: #fff;
-    stroke-width: 3;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+  .gift__letter p {
+    margin: 0;
+  }
+  .gift__sig {
+    display: grid;
+    gap: 2px;
+    margin-top: 6px !important;
+    color: var(--ink);
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 700;
+  }
+  .gift__sig span {
+    color: rgba(30, 28, 33, 0.55);
+    font-family: var(--sans, inherit);
+    font-size: 14px;
+    font-weight: 400;
   }
   .gift__btn {
     margin-top: 34px;
@@ -213,11 +174,6 @@ const wa = g.whatsapp
   .gift__btn svg {
     width: 18px;
     height: 18px;
-  }
-  .gift__sign {
-    margin-top: 14px;
-    color: rgba(30, 28, 33, 0.6);
-    font-size: 14px;
   }
   .gift__wave {
     position: absolute;
