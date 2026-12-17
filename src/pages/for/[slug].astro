@@ -1,34 +1,40 @@
 ---
 import Base from '../../layouts/Base.astro'
-import { en as t } from '../../i18n/en'
-import { gifts, type Gift } from '../../i18n/gifts'
+import { en } from '../../i18n/en'
+import { ar } from '../../i18n/ar'
+import { gifts, giftCopy, WHATSAPP, type Gift } from '../../i18n/gifts'
 
 export function getStaticPaths() {
   return gifts.map((g) => ({ params: { slug: g.slug }, props: { g } }))
 }
 const { g } = Astro.props as { g: Gift }
+const t = g.lang === 'ar' ? ar : en
+const c = giftCopy[g.lang]
+// In Arabic, isolate Latin names so punctuation lands on the right side.
+const iso = (x: string) => (g.lang === 'ar' && /[A-Za-z]/.test(x) ? `\u2068${x}\u2069` : x)
+const fill = (s: string) => s.replaceAll('{name}', iso(g.name)).replaceAll('{business}', iso(g.business))
 const isYouTube = /^[\w-]{11}$/.test(g.video)
-const wa = g.whatsapp
-  ? `https://wa.me/${g.whatsapp}?text=${encodeURIComponent(`Hi Eltayeb, it's ${g.name} from ${g.business}. I got the box.`)}`
-  : '#'
+const wa = WHATSAPP
+  ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(fill(c.waText))}`
+  : `${g.lang === 'ar' ? 'https://ar.convrt.qa' : ''}/start?src=gift-${g.slug}`
 ---
-<Base t={t} enPath={`/for/${g.slug}`} hasAlt={false} nav={false} noindex title={`For ${g.name} at ${g.business} | Convrt`} description={`A short video for ${g.business}.`}>
+<Base t={t} enPath={`/for/${g.slug}`} hasAlt={false} nav={false} noindex title={fill(c.title)} description={fill(c.description)}>
   <section class="gift">
     <div class="wrap">
       <div class="gift__top">
-        {g.sample && <span class="gift__sample">Sample page</span>}
+        {g.sample && <span class="gift__sample">{c.sample}</span>}
         <svg class="gift__mark" viewBox="0 0 100 100" aria-hidden="true"><path fill="#0A6CFF" d="M72.96 9.37L43.06 15.46L46.42 33.25L26.57 10.61L16.28 37.56L32.06 44.06L1.92 48.79L22.55 71.84L35.85 60.19L26.51 88.98L56.35 84.43L53.46 66.10L74.50 90.57L85.61 59.60L67.58 53.75L98.02 46.90L77.87 25.03L64.33 37.26Z" /></svg>
-        <h1 class="gift__hi"><span>Hi {g.name},</span></h1>
+        <h1 class="gift__hi"><span>{fill(c.hi)}</span></h1>
 
         <div class="gift__video">
           {isYouTube ? (
-            <iframe src={`https://www.youtube-nocookie.com/embed/${g.video}?rel=0&playsinline=1`} title={`A video for ${g.business}`} allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+            <iframe src={`https://www.youtube-nocookie.com/embed/${g.video}?rel=0&playsinline=1`} title={fill(c.description)} allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
           ) : g.video ? (
             <video src={g.video} controls playsinline preload="metadata"></video>
           ) : (
             <div class="gift__ph">
               <span class="gift__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" /></svg></span>
-              <span>Your 60-second video goes here</span>
+              <span>{c.videoPlaceholder}</span>
             </div>
           )}
         </div>
@@ -37,15 +43,13 @@ const wa = g.whatsapp
       <div class="gift__card glass">
         <div class="gift__letter">
           {g.finding && <p>{g.finding}</p>}
-          <p>That's not your team's fault. Messages come in at night and while everyone is busy. But a new customer won't wait that long. They book somewhere else.</p>
-          <p>We fix that. Every message gets a reply in seconds, day and night, and a follow-up until they book. Your team only steps in when it matters.</p>
-          <p>If that sounds useful, message me. I'd love to show you what it would look like for {g.business}.</p>
-          <p class="gift__sig">Eltayeb<span>Founder of Convrt, part of Redstone Technology</span></p>
+          {c.letter.map((p) => <p>{fill(p)}</p>)}
+          <p class="gift__sig">{c.sign}<span>{c.role}</span></p>
         </div>
 
         <a href={wa} class="btn gift__btn" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /></svg>
-          Message me on WhatsApp
+          {WHATSAPP && <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /></svg>}
+          {WHATSAPP ? c.cta : c.ctaFallback}
         </a>
 
         <svg class="gift__wave" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
@@ -82,7 +86,7 @@ const wa = g.whatsapp
   .gift__sample {
     position: absolute;
     top: 0;
-    left: 0;
+    inset-inline-start: 0;
     padding: 4px 10px;
     border-radius: 999px;
     background: var(--lime);
@@ -136,6 +140,10 @@ const wa = g.whatsapp
     height: 30px;
     margin-left: 4px;
   }
+  :global([dir='rtl']) .gift__letter {
+    font-size: 20px;
+    line-height: 1.8;
+  }
   .gift__hi {
     margin: 0;
     font-family: var(--display);
@@ -153,7 +161,7 @@ const wa = g.whatsapp
     gap: 22px;
     width: 100%;
     max-width: 520px;
-    text-align: left;
+    text-align: start;
     color: #3a3936;
     font-size: 19px;
     font-weight: 600;

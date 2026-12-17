@@ -1,28 +1,83 @@
-// One entry per gift box. The QR code in each box opens convrt.qa/for/<slug>.
-// These pages are hidden from search engines and from the sitemap.
+// Gift-box pages. The QR code in each box opens convrt.qa/for/<slug>.
+// Hidden from search engines and left out of the sitemap.
+//
+// To add a business: copy one entry, change the slug, name, business and
+// finding, add the video, and pick the language. Then push to main.
+
 export type Gift = {
+  /** The page address: convrt.qa/for/<slug>. Lowercase, with hyphens. */
   slug: string
+  /** 'en' or 'ar'. Arabic pages are right to left. */
+  lang: 'en' | 'ar'
   /** First name of the person the box is addressed to. */
   name: string
   business: string
-  /** What we saw when we messaged them ourselves, in first person. Must be true. */
+  /** What we saw when we messaged them ourselves, in first person, in the page's language. Must be true. */
   finding: string
-  /** A YouTube video ID, or a link to an .mp4 file. Empty shows a placeholder. */
+  /** A YouTube video ID (the 11 characters after v=), or a link to an .mp4 file. Empty shows a placeholder. */
   video: string
-  /** WhatsApp number with country code, digits only, e.g. 97455555555. */
-  whatsapp: string
   /** True while the page holds made-up sample content. */
   sample?: boolean
 }
 
+/** Eltayeb's WhatsApp number, country code and digits only, e.g. 97455555555. Empty sends people to convrt.qa/start instead. */
+export const WHATSAPP = ''
+
 export const gifts: Gift[] = [
   {
     slug: 'sample',
+    lang: 'en',
     name: 'Hessa',
     business: 'The Venue',
     finding: 'On Tuesday night I messaged The Venue like a new customer would. The reply came 14 hours later.',
     video: '',
-    whatsapp: '',
+    sample: true,
+  },
+  {
+    slug: 'sample-ar',
+    lang: 'ar',
+    name: 'حصة',
+    business: 'The Venue',
+    finding: 'ليلة الثلاثاء راسلت \u2068The Venue\u2069 كأني زبون جديد، والرد وصلني بعد ١٤ ساعة.',
+    video: '',
     sample: true,
   },
 ]
+
+/** The words that are the same on every page, in both languages. {name} and {business} are filled in. */
+export const giftCopy = {
+  en: {
+    title: 'For {name} at {business} | Convrt',
+    description: 'A short video for {business}.',
+    hi: 'Hi {name},',
+    sample: 'Sample page',
+    videoPlaceholder: 'Your 60-second video goes here',
+    letter: [
+      "That's not your team's fault. Messages come in at night and while everyone is busy. But a new customer won't wait that long. They book somewhere else.",
+      'We fix that. Every message gets a reply in seconds, day and night, and a follow-up until they book. Your team only steps in when it matters.',
+      "If that sounds useful, message me. I'd love to show you what it would look like for {business}.",
+    ],
+    sign: 'Eltayeb',
+    role: 'Founder of Convrt, part of Redstone Technology',
+    cta: 'Message me on WhatsApp',
+    ctaFallback: 'Talk to us',
+    waText: "Hi Eltayeb, it's {name} from {business}. I got the box.",
+  },
+  ar: {
+    title: 'إلى {name} في {business} | Convrt',
+    description: 'فيديو قصير لـ {business}.',
+    hi: 'هلا {name}،',
+    sample: 'صفحة تجريبية',
+    videoPlaceholder: 'هنا بيكون الفيديو (دقيقة وحدة)',
+    letter: [
+      'وهذا مو تقصير من فريقكم. الرسائل توصل بالليل ووقت الزحمة. بس الزبون الجديد ما ينتظر كل هالوقت، يروح ويحجز عند غيركم.',
+      'وهذا اللي نحلّه. كل رسالة يوصلها رد خلال ثواني، ليل ونهار، ومتابعة لين ما يحجز. وفريقكم يتدخل بس وقت الحاجة.',
+      'إذا الفكرة تهمكم، راسلني. ودّي أوريكم كيف بتكون مع {business}.',
+    ],
+    sign: 'الطيب',
+    role: 'مؤسس Convrt، جزء من Redstone Technology',
+    cta: 'راسلني على واتساب',
+    ctaFallback: 'تواصل معنا',
+    waText: 'هلا الطيب، معك {name} من {business}. وصلتني الهدية.',
+  },
+} as const
