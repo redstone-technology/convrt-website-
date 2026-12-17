@@ -20,7 +20,7 @@ export const gifts: Gift[] = [
     slug: 'sample',
     name: 'Hessa',
     business: 'The Venue',
-    finding: 'On Tuesday at 9:40 PM we sent The Venue a message on Instagram. The first reply came 14 hours later, and nobody followed up.',
+    finding: 'We messaged you on Tuesday at 9:40 PM. The reply came 14 hours later.',
     video: '',
     whatsapp: '',
     sample: true,

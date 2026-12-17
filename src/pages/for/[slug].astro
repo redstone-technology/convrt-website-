@@ -34,8 +34,18 @@ const wa = g.whatsapp
         </div>
 
         <div class="gift__text">
-          {g.finding && <p class="gift__finding">{g.finding}</p>}
-          <p>Messages like that turn into members at another studio. We make sure every one gets a reply in seconds, in English or Arabic, and a follow-up until they book. Your team only steps in when it matters.</p>
+          {g.finding && (
+            <p class="gift__finding">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+              <span>{g.finding}</span>
+            </p>
+          )}
+          <p class="gift__lead">What we'd change:</p>
+          <ul class="gift__list">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Replies in seconds, 24/7</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Follow-ups until they book</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>More sessions booked</li>
+          </ul>
         </div>
 
         <a href={wa} class="btn gift__btn" rel="noopener">
@@ -129,21 +139,72 @@ const wa = g.whatsapp
   }
   .gift__text {
     display: grid;
-    gap: 14px;
-    max-width: 56ch;
-    color: var(--ink-2);
-    font-size: 17px;
-    line-height: 1.6;
+    justify-items: start;
+    gap: 18px;
+    width: 100%;
+    max-width: 460px;
+    text-align: left;
   }
   .gift__text p {
     margin: 0;
   }
   .gift__finding {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    padding: 16px 18px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.7);
     color: var(--ink);
+    font-size: 18px;
     font-weight: 600;
+    line-height: 1.45;
+  }
+  .gift__finding svg {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    margin-top: 2px;
+    fill: none;
+    stroke: var(--blue);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  .gift__lead {
+    color: var(--ink-2);
+    font-size: 17px;
+  }
+  .gift__list {
+    display: grid;
+    gap: 12px;
+    margin: -6px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .gift__list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .gift__list svg {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    padding: 5px;
+    border-radius: 50%;
+    background: var(--blue);
+    fill: none;
+    stroke: #fff;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
   .gift__btn {
-    margin-top: 30px;
+    margin-top: 34px;
     gap: 10px;
   }
   .gift__btn svg {
