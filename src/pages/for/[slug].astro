@@ -10,7 +10,9 @@ export function getStaticPaths() {
 }
 const { g } = Astro.props as { g: Gift }
 const t = g.lang === 'ar' ? ar : en
-const c = giftCopy[g.lang]
+const base = giftCopy[g.lang]
+// General pages swap in their own greeting, letter and WhatsApp text.
+const c = g.general ? { ...base, ...base.general } : base
 // In Arabic, isolate Latin names so punctuation lands on the right side.
 const iso = (x: string) => (g.lang === 'ar' && /[A-Za-z]/.test(x) ? `\u2068${x}\u2069` : x)
 const fill = (s: string) => s.replaceAll('{name}', iso(g.name)).replaceAll('{business}', iso(g.business))

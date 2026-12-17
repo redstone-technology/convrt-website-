@@ -9,7 +9,9 @@ export type Gift = {
   slug: string
   /** 'en' or 'ar'. Arabic pages are right to left. */
   lang: 'en' | 'ar'
-  /** First name of the person the box is addressed to. */
+  /** True for the one page we send to everyone: no name, no business, no finding. */
+  general?: boolean
+  /** First name of the person the box is addressed to. Empty on general pages. */
   name: string
   business: string
   /** What we saw when we messaged them ourselves, in first person, in the page's language. Must be true. */
@@ -25,6 +27,9 @@ export const WHATSAPP = ''
 
 export const gifts: Gift[] = [
   // Templates: [words in brackets] are placeholders and show highlighted.
+  // For everyone: convrt.qa/for/you and convrt.qa/for/you-ar. Safe to send in bulk.
+  { slug: 'you', lang: 'en', general: true, name: '', business: '', finding: '', video: '' },
+  { slug: 'you-ar', lang: 'ar', general: true, name: '', business: '', finding: '', video: '' },
   {
     slug: 'sample',
     lang: 'en',
@@ -63,6 +68,18 @@ export const giftCopy = {
     cta: 'Message me on WhatsApp',
     ctaFallback: 'Talk to us',
     waText: "Hi Eltayeb, it's {name} from {business}. I got the box.",
+    general: {
+      title: 'A short video for you | Convrt',
+      description: 'A short video from Eltayeb at Convrt.',
+      hi: 'Hey,',
+      letter: [
+        'Quick question. When someone messages your business at 11 PM asking about prices, how long until they get a reply?',
+        "If the answer is the next morning, many of those people have already booked somewhere else. That's not your team's fault. Nobody can be online all night.",
+        'We fix that. Every message gets a reply in seconds, day and night, and a follow-up until they book. Your team only steps in when it matters.',
+        "If that sounds useful, message me. I'd love to show you what it would look like for your business.",
+      ],
+      waText: 'Hi Eltayeb, I watched your video.',
+    },
   },
   ar: {
     title: 'إلى {name} في {business} | Convrt',
@@ -80,5 +97,17 @@ export const giftCopy = {
     cta: 'راسلني على واتساب',
     ctaFallback: 'تواصل معنا',
     waText: 'هلا الطيب، معك {name} من {business}. وصلتني الهدية.',
+    general: {
+      title: 'فيديو قصير لك | Convrt',
+      description: 'فيديو قصير من الطيب في Convrt.',
+      hi: 'هلا،',
+      letter: [
+        'سؤال سريع. لو أحد راسلكم الساعة ١١ بالليل يسأل عن الأسعار، متى بيوصله الرد؟',
+        'إذا الجواب الصبح، فكثير منهم يكونون حجزوا عند غيركم. وهذا مو تقصير من فريقكم، ما في أحد يقدر يكون أونلاين طول الليل.',
+        'وهذا اللي نحلّه. كل رسالة يوصلها رد خلال ثواني، ليل ونهار، ومتابعة لين ما يحجز. وفريقكم يتدخل بس وقت الحاجة.',
+        'إذا الفكرة تهمكم، راسلني. ودّي أوريكم كيف بتكون مع نشاطكم.',
+      ],
+      waText: 'هلا الطيب، شفت الفيديو.',
+    },
   },
 } as const
