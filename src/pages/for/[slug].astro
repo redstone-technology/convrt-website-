@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro'
+import Logo from '../../components/Logo.astro'
 import { en } from '../../i18n/en'
 import { ar } from '../../i18n/ar'
 import { gifts, giftCopy, WHATSAPP, type Gift } from '../../i18n/gifts'
@@ -13,6 +14,9 @@ const c = giftCopy[g.lang]
 // In Arabic, isolate Latin names so punctuation lands on the right side.
 const iso = (x: string) => (g.lang === 'ar' && /[A-Za-z]/.test(x) ? `\u2068${x}\u2069` : x)
 const fill = (s: string) => s.replaceAll('{name}', iso(g.name)).replaceAll('{business}', iso(g.business))
+// [like this] marks a placeholder on sample pages; it shows as a highlighted tag.
+const esc = (x: string) => x.replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]!)
+const rich = (x: string) => esc(x).replace(/\[([^\]]+)\]/g, '<span class="gift__tag">$1</span>')
 const isYouTube = /^[\w-]{11}$/.test(g.video)
 const wa = WHATSAPP
   ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(fill(c.waText))}`
@@ -21,10 +25,9 @@ const wa = WHATSAPP
 <Base t={t} enPath={`/for/${g.slug}`} hasAlt={false} nav={false} noindex title={fill(c.title)} description={fill(c.description)}>
   <section class="gift">
     <div class="wrap">
+      <a class="gift__logo" href={g.lang === 'ar' ? 'https://ar.convrt.qa' : '/'} aria-label="Convrt"><Logo size={26} /></a>
       <div class="gift__top">
-        {g.sample && <span class="gift__sample">{c.sample}</span>}
-        <svg class="gift__mark" viewBox="0 0 100 100" aria-hidden="true"><path fill="#0A6CFF" d="M72.96 9.37L43.06 15.46L46.42 33.25L26.57 10.61L16.28 37.56L32.06 44.06L1.92 48.79L22.55 71.84L35.85 60.19L26.51 88.98L56.35 84.43L53.46 66.10L74.50 90.57L85.61 59.60L67.58 53.75L98.02 46.90L77.87 25.03L64.33 37.26Z" /></svg>
-        <h1 class="gift__hi"><span>{fill(c.hi)}</span></h1>
+        <h1 class="gift__hi"><span set:html={rich(fill(c.hi))} /></h1>
 
         <div class="gift__stage">
         <div class="gift__video">
@@ -46,8 +49,8 @@ const wa = WHATSAPP
         <svg class="gift__ribbon" viewBox="0 0 1600 800" aria-hidden="true"><path pathLength="1" stroke-width="74" d="M-900 540 C -600 450, -380 690, -90 640 C 200 590, 380 520, 640 565 S 1000 700, 1240 620 S 1500 480, 1700 550 S 2100 700, 2500 600" /></svg>
       <div class="gift__card glass">
         <div class="gift__letter">
-          {g.finding && <p>{g.finding}</p>}
-          {c.letter.map((p) => <p>{fill(p)}</p>)}
+          {g.finding && <p set:html={rich(g.finding)} />}
+          {c.letter.map((p) => <p set:html={rich(fill(p))} />)}
           <p class="gift__sig">{c.sign}<span>{c.role}</span></p>
         </div>
 
@@ -91,6 +94,18 @@ const wa = WHATSAPP
   .gift {
     padding: clamp(24px, 6vh, 72px) 0 clamp(40px, 8vh, 90px);
   }
+  .gift__logo {
+    display: inline-flex;
+    padding: 6px 0;
+    margin-bottom: clamp(12px, 3vw, 28px);
+  }
+  :global(.gift__tag) {
+    padding: 0 0.15em;
+    border-radius: 0.3em;
+    background: rgba(10, 108, 255, 0.12);
+    color: #0a5fc4;
+    white-space: nowrap;
+  }
   .gift__top {
     position: relative;
     display: grid;
@@ -109,21 +124,6 @@ const wa = WHATSAPP
     margin: 0 auto;
     padding: clamp(32px, 5vw, 52px) clamp(22px, 4vw, 48px) clamp(170px, 17vw, 216px);
     border-radius: var(--r-xl);
-  }
-  .gift__sample {
-    position: absolute;
-    top: 0;
-    inset-inline-start: 0;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: var(--lime);
-    font-size: 12px;
-    font-weight: 600;
-  }
-  .gift__mark {
-    width: 52px;
-    height: 52px;
-    margin-bottom: 20px;
   }
   .gift__stage {
     position: relative;
@@ -154,7 +154,7 @@ const wa = WHATSAPP
   .gift__ribbon.is-ready path {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
-    transition: stroke-dashoffset 2.6s cubic-bezier(0.5, 0, 0.1, 1) 0.25s;
+    transition: stroke-dashoffset 3.4s cubic-bezier(0.5, 0, 0.1, 1) 0.25s;
   }
   .gift__ribbon.is-drawn path {
     stroke-dashoffset: 0;

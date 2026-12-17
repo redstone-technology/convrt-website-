@@ -24,21 +24,22 @@ export type Gift = {
 export const WHATSAPP = ''
 
 export const gifts: Gift[] = [
+  // Templates: [words in brackets] are placeholders and show highlighted.
   {
     slug: 'sample',
     lang: 'en',
-    name: 'Hessa',
-    business: 'The Venue',
-    finding: 'On Tuesday night I messaged The Venue like a new customer would. The reply came 14 hours later.',
+    name: '[Name]',
+    business: '[Business]',
+    finding: 'On [day] I messaged [Business] like a new customer would. The reply came [time] later.',
     video: '',
     sample: true,
   },
   {
     slug: 'sample-ar',
     lang: 'ar',
-    name: 'حصة',
-    business: 'The Venue',
-    finding: 'ليلة الثلاثاء راسلت \u2068The Venue\u2069 كأني زبون جديد، والرد وصلني بعد ١٤ ساعة.',
+    name: '[الاسم]',
+    business: '[اسم النشاط]',
+    finding: 'يوم [اليوم] راسلت [اسم النشاط] كأني زبون جديد، والرد وصلني بعد [المدة].',
     video: '',
     sample: true,
   },
@@ -49,7 +50,7 @@ export const giftCopy = {
   en: {
     title: 'For {name} at {business} | Convrt',
     description: 'A short video for {business}.',
-    hi: 'Hi {name},',
+    hi: 'Hey {name},',
     sample: 'Sample page',
     videoPlaceholder: 'Your 60-second video goes here',
     letter: [
