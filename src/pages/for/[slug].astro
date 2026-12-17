@@ -15,7 +15,7 @@ const wa = g.whatsapp
 <Base t={t} enPath={`/for/${g.slug}`} hasAlt={false} nav={false} noindex title={`For ${g.name} at ${g.business} | Convrt`} description={`A short video for ${g.business}.`}>
   <section class="gift">
     <div class="wrap">
-      <div class="gift__card glass">
+      <div class="gift__top">
         {g.sample && <span class="gift__sample">Sample page</span>}
         <svg class="gift__mark" viewBox="0 0 100 100" aria-hidden="true"><path fill="#0A6CFF" d="M72.96 9.37L43.06 15.46L46.42 33.25L26.57 10.61L16.28 37.56L32.06 44.06L1.92 48.79L22.55 71.84L35.85 60.19L26.51 88.98L56.35 84.43L53.46 66.10L74.50 90.57L85.61 59.60L67.58 53.75L98.02 46.90L77.87 25.03L64.33 37.26Z" /></svg>
         <h1 class="gift__hi"><span>Hi {g.name},</span></h1>
@@ -32,7 +32,9 @@ const wa = g.whatsapp
             </div>
           )}
         </div>
+      </div>
 
+      <div class="gift__card glass">
         <div class="gift__letter">
           {g.finding && <p>{g.finding}</p>}
           <p>That's not your team's fault. Messages come in at night and while everyone is busy. But a new customer won't wait that long. They book somewhere else.</p>
@@ -58,21 +60,29 @@ const wa = g.whatsapp
   .gift {
     padding: clamp(24px, 6vh, 72px) 0 clamp(40px, 8vh, 90px);
   }
+  .gift__top {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    max-width: 860px;
+    margin: 0 auto;
+    padding-top: clamp(16px, 4vw, 40px);
+    text-align: center;
+  }
   .gift__card {
     position: relative;
     overflow: hidden;
     display: grid;
     justify-items: center;
-    max-width: 860px;
+    max-width: 640px;
     margin: 0 auto;
-    padding: clamp(44px, 6vw, 72px) clamp(18px, 4vw, 56px) clamp(140px, 14vw, 190px);
+    padding: clamp(32px, 5vw, 52px) clamp(22px, 4vw, 48px) clamp(130px, 13vw, 170px);
     border-radius: var(--r-xl);
-    text-align: center;
   }
   .gift__sample {
     position: absolute;
-    top: 18px;
-    left: 18px;
+    top: 0;
+    left: 0;
     padding: 4px 10px;
     border-radius: 999px;
     background: var(--lime);
@@ -88,7 +98,7 @@ const wa = g.whatsapp
     position: relative;
     width: 100%;
     aspect-ratio: 16 / 9;
-    margin: 32px 0 28px;
+    margin: 28px 0 clamp(28px, 5vw, 48px);
     border-radius: var(--r-l, 24px);
     overflow: hidden;
     background: #1e1c21;
@@ -193,7 +203,7 @@ const wa = g.whatsapp
   }
   @media (max-width: 720px) {
     .gift__video {
-      margin: 24px 0 22px;
+      margin: 22px 0 28px;
       border-radius: 18px;
     }
     .gift__btn {
