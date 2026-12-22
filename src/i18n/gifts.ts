@@ -20,6 +20,8 @@ export type Gift = {
   video: string
   /** True while the page holds made-up sample content. */
   sample?: boolean
+  /** The letter-envelope page: video, then two choices (talk to us, or a free Instagram check) instead of a letter. */
+  envelope?: boolean
 }
 
 /** Eltayeb's WhatsApp number, country code and digits only, e.g. 97455555555. Empty sends people to convrt.qa/start instead. */
@@ -30,6 +32,8 @@ export const gifts: Gift[] = [
   // For everyone: convrt.qa/for/you and convrt.qa/for/you-ar. Safe to send in bulk.
   { slug: 'you', lang: 'en', general: true, name: '', business: '', finding: '', video: '' },
   { slug: 'you-ar', lang: 'ar', general: true, name: '', business: '', finding: '', video: '' },
+  // The QR code on the New Year envelope letters: convrt.qa/for/new-year.
+  { slug: 'new-year', lang: 'en', general: true, envelope: true, name: '', business: '', finding: '', video: '' },
   {
     slug: 'sample',
     lang: 'en',
@@ -79,6 +83,32 @@ export const giftCopy = {
         "If that sounds useful, message me. I'd love to show you what it would look like for your business.",
       ],
       waText: 'Hi Eltayeb, I watched your video.',
+    },
+    envelope: {
+      title: 'Ready for the New Year rush? | Convrt',
+      description: 'A short video from Eltayeb at Convrt, about the New Year rush.',
+      hi: 'Hey,',
+      lead: "January is when everyone decides to start. Make sure every message gets an answer, even at 11 PM.",
+      tabs: { talk: "Let's talk", check: 'Free Instagram check' },
+      talk: {
+        intro: "Leave your number and we'll call you. It takes 10 seconds.",
+        name: 'Your name',
+        business: 'Business name',
+        phone: 'WhatsApp number',
+        submit: 'Call me',
+        done: "Got it. We'll call you soon.",
+      },
+      check: {
+        intro: "We'll look at your public Instagram and send you what we find on WhatsApp. Free.",
+        instagram: 'Instagram username',
+        phone: 'WhatsApp number',
+        submit: 'Check my Instagram',
+        done: "Got it. We'll send your check on WhatsApp.",
+      },
+      required: 'Please fill this in.',
+      badPhone: 'Please check this number.',
+      failed: "That didn't send. Please try again, or message us on WhatsApp.",
+      sending: 'Sending…',
     },
   },
   ar: {

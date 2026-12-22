@@ -13,6 +13,9 @@ const t = g.lang === 'ar' ? ar : en
 const base = giftCopy[g.lang]
 // General pages swap in their own greeting, letter and WhatsApp text.
 const c = g.general ? { ...base, ...base.general } : base
+// The envelope page has its own words: a short line, then two choices.
+const env = g.envelope && 'envelope' in base ? base.envelope : null
+const head = env ? { ...c, title: env.title, description: env.description, hi: env.hi } : c
 // In Arabic, isolate Latin names so punctuation lands on the right side.
 const iso = (x: string) => (g.lang === 'ar' && /[A-Za-z]/.test(x) ? `\u2068${x}\u2069` : x)
 const fill = (s: string) => s.replaceAll('{name}', iso(g.name)).replaceAll('{business}', iso(g.business))
@@ -24,17 +27,17 @@ const wa = WHATSAPP
   ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(fill(c.waText))}`
   : `${g.lang === 'ar' ? 'https://ar.convrt.qa' : ''}/start?src=gift-${g.slug}`
 ---
-<Base t={t} enPath={`/for/${g.slug}`} hasAlt={false} nav={false} noindex title={fill(c.title)} description={fill(c.description)}>
+<Base t={t} enPath={`/for/${g.slug}`} hasAlt={false} nav={false} noindex title={fill(head.title)} description={fill(head.description)}>
   <section class="gift">
     <div class="wrap">
       <a class="gift__logo" href={g.lang === 'ar' ? 'https://ar.convrt.qa' : '/'} aria-label="Convrt"><Logo size={26} /></a>
       <div class="gift__top">
-        <h1 class="gift__hi"><span set:html={rich(fill(c.hi))} /></h1>
+        <h1 class="gift__hi"><span set:html={rich(fill(head.hi))} /></h1>
 
         <div class="gift__stage">
         <div class="gift__video">
           {isYouTube ? (
-            <iframe src={`https://www.youtube-nocookie.com/embed/${g.video}?rel=0&playsinline=1`} title={fill(c.description)} allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+            <iframe src={`https://www.youtube-nocookie.com/embed/${g.video}?rel=0&playsinline=1`} title={fill(head.description)} allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
           ) : g.video ? (
             <video src={g.video} controls playsinline preload="metadata"></video>
           ) : (
@@ -45,10 +48,45 @@ const wa = WHATSAPP
           )}
           </div>
         </div>
+        {env && <p class="env__lead">{env.lead}</p>}
       </div>
 
       <div class="gift__cardwrap">
         <svg class="gift__ribbon" viewBox="0 0 1600 800" aria-hidden="true"><path pathLength="1" stroke-width="74" d="M-900 540 C -600 450, -380 690, -90 640 C 200 590, 380 520, 640 565 S 1000 700, 1240 620 S 1500 480, 1700 550 S 2100 700, 2500 600" /></svg>
+      {env ? (
+      <div class="gift__card glass env" data-env>
+        <div class="env__tabs" role="tablist" aria-label={env.tabs.talk + ' / ' + env.tabs.check}>
+          <button type="button" role="tab" id="tab-talk" aria-controls="panel-talk" aria-selected="true" data-tab="talk">{env.tabs.talk}</button>
+          <button type="button" role="tab" id="tab-check" aria-controls="panel-check" aria-selected="false" tabindex="-1" data-tab="check">{env.tabs.check}</button>
+        </div>
+
+        <form class="env__form" id="panel-talk" role="tabpanel" aria-labelledby="tab-talk" data-kind="talk" novalidate>
+          <p class="env__intro">{env.talk.intro}</p>
+          <label class="env__field">{env.talk.name}<input name="name" autocomplete="name" required /><em hidden></em></label>
+          <label class="env__field">{env.talk.business}<input name="business" autocomplete="organization" required /><em hidden></em></label>
+          <label class="env__field">{env.talk.phone}<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+974" required /><em hidden></em></label>
+          <input class="env__trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button class="btn env__submit" type="submit">{env.talk.submit}</button>
+          <p class="env__status" role="status" aria-live="polite"></p>
+        </form>
+
+        <form class="env__form" id="panel-check" role="tabpanel" aria-labelledby="tab-check" data-kind="check" novalidate hidden>
+          <p class="env__intro">{env.check.intro}</p>
+          <label class="env__field">{env.check.instagram}<span class="env__at"><span aria-hidden="true">@</span><input name="instagram" autocapitalize="none" autocorrect="off" spellcheck="false" required /></span><em hidden></em></label>
+          <label class="env__field">{env.check.phone}<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+974" required /><em hidden></em></label>
+          <input class="env__trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button class="btn env__submit" type="submit">{env.check.submit}</button>
+          <p class="env__status" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="env__done" hidden tabindex="-1">
+          <span class="env__tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+          <p data-done-talk hidden>{env.talk.done}</p>
+          <p data-done-check hidden>{env.check.done}</p>
+          <p class="gift__sig">{c.sign}<span>{c.role}</span></p>
+        </div>
+      </div>
+      ) : (
       <div class="gift__card glass">
         <div class="gift__letter">
           {g.finding && <p set:html={rich(g.finding)} />}
@@ -60,16 +98,99 @@ const wa = WHATSAPP
           {WHATSAPP && <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /></svg>}
           {WHATSAPP ? c.cta : c.ctaFallback}
         </a>
-
-
       </div>
+      )}
       </div>
     </div>
   </section>
 </Base>
 
-<script>
-  const ribbon = document.querySelector<SVGElement>('.gift__ribbon')
+<script define:vars={{ msg: env ? { required: env.required, badPhone: env.badPhone, failed: env.failed, sending: env.sending } : null, slug: g.slug }}>
+  const box = document.querySelector('[data-env]')
+  if (box && msg) {
+    const tabs = [...box.querySelectorAll('[role="tab"]')]
+    const forms = [...box.querySelectorAll('form')]
+    const done = box.querySelector('.env__done')
+    const show = (kind, focus) => {
+      tabs.forEach((t) => {
+        const on = t.dataset.tab === kind
+        t.setAttribute('aria-selected', String(on))
+        t.tabIndex = on ? 0 : -1
+        if (on && focus) t.focus()
+      })
+      forms.forEach((f) => (f.hidden = f.dataset.kind !== kind))
+    }
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => show(t.dataset.tab, false))
+      t.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
+        e.preventDefault()
+        show(tabs[(i + 1) % tabs.length].dataset.tab, true)
+      })
+    })
+    const params = new URLSearchParams(location.search)
+    const utm = {}
+    params.forEach((v, k) => (utm[k] = v))
+    forms.forEach((form) => {
+      const status = form.querySelector('.env__status')
+      const submit = form.querySelector('button[type="submit"]')
+      const label = submit.textContent
+      const setErr = (input, text) => {
+        const em = input.closest('label').querySelector('em')
+        input.setAttribute('aria-invalid', text ? 'true' : 'false')
+        em.textContent = text || ''
+        em.hidden = !text
+      }
+      form.addEventListener('input', (e) => {
+        if (e.target.getAttribute('aria-invalid') === 'true') setErr(e.target, '')
+      })
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault()
+        if (submit.disabled) return
+        let first = null
+        form.querySelectorAll('input[required]').forEach((input) => {
+          const v = input.value.trim()
+          let err = v ? '' : msg.required
+          if (!err && input.name === 'phone' && v.replace(/\D/g, '').length < 7) err = msg.badPhone
+          setErr(input, err)
+          if (err && !first) first = input
+        })
+        if (first) return first.focus()
+        const data = Object.fromEntries(new FormData(form))
+        submit.disabled = true
+        submit.textContent = msg.sending
+        status.textContent = ''
+        try {
+          const res = await fetch('/api/lead', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              ...data,
+              kind: form.dataset.kind,
+              page: 'convrt.qa/for/' + slug + ' (envelope letter, New Year)',
+              type: 'Gym or fitness studio',
+              lang: 'en',
+              tz: Intl.DateTimeFormat().resolvedOptions().timeZone,
+              utm,
+            }),
+          })
+          const out = await res.json().catch(() => ({}))
+          if (!res.ok || !out.ok) throw new Error(out.error || 'failed')
+          box.querySelector('.env__tabs').hidden = true
+          forms.forEach((f) => (f.hidden = true))
+          done.querySelector('[data-done-' + form.dataset.kind + ']').hidden = false
+          done.hidden = false
+          done.focus()
+        } catch {
+          status.textContent = msg.failed
+          submit.disabled = false
+          submit.textContent = label
+        }
+      })
+    })
+  }
+
+  const ribbon = document.querySelector('.gift__ribbon')
   if (ribbon && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
     ribbon.classList.add('is-ready')
     const seen = new IntersectionObserver(
@@ -261,6 +382,198 @@ const wa = WHATSAPP
   .gift__btn svg {
     width: 18px;
     height: 18px;
+  }
+  /* The envelope page: a short line, then two choices that switch the card. */
+  .env__lead {
+    max-width: 560px;
+    margin: 0 auto clamp(26px, 4vw, 40px);
+    color: var(--ink-2);
+    font-size: clamp(18px, 2.2vw, 21px);
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .env {
+    justify-items: stretch;
+  }
+  .env > * {
+    width: 100%;
+    max-width: 460px;
+    justify-self: center;
+  }
+  .env__tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    padding: 5px;
+    border-radius: 999px;
+    background: var(--glass-inset);
+  }
+  .env__tabs[hidden] {
+    display: none;
+  }
+  .env__tabs button {
+    min-height: 46px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink-2);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .env__tabs button[aria-selected='true'] {
+    background: #fff;
+    color: var(--ink);
+    box-shadow: var(--lift-s);
+  }
+  .env__tabs button:focus-visible,
+  .env__submit:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+  .env__form {
+    display: grid;
+    gap: 14px;
+    margin-top: 26px;
+  }
+  .env__form[hidden] {
+    display: none;
+  }
+  .env__intro {
+    margin: 0 0 4px;
+    color: #3a3936;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .env__field {
+    display: grid;
+    gap: 6px;
+    color: var(--ink-2);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .env__field input {
+    width: 100%;
+    height: 50px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 12px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: inset 0 0 0 1.5px var(--line);
+  }
+  .env__field input:focus {
+    outline: none;
+    box-shadow: inset 0 0 0 1.5px var(--blue);
+  }
+  .env__field input[aria-invalid='true'] {
+    box-shadow: inset 0 0 0 1.5px #e5484d;
+  }
+  .env__field em {
+    color: #d93036;
+    font-size: 13px;
+    font-style: normal;
+  }
+  .env__at {
+    position: relative;
+    display: block;
+  }
+  .env__at > span {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ink-3);
+    font-size: 16px;
+  }
+  .env__at input {
+    padding-left: 32px;
+  }
+  .env__trap {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+  .env__submit {
+    width: 100%;
+    margin-top: 8px;
+  }
+  .env__submit:disabled {
+    opacity: 0.7;
+    cursor: default;
+  }
+  .env__status {
+    margin: 0;
+    min-height: 1em;
+    color: #d93036;
+    font-size: 14px;
+    text-align: center;
+  }
+  .env__status:empty {
+    display: none;
+  }
+  .env__done {
+    display: grid;
+    justify-items: center;
+    gap: 16px;
+    padding: 10px 0;
+    text-align: center;
+    outline: none;
+  }
+  .env__done[hidden],
+  .env__done p[hidden] {
+    display: none;
+  }
+  .env__done p {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  .env__tick {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--lime);
+    color: var(--ink);
+  }
+  .env__tick svg {
+    width: 28px;
+    height: 28px;
+  }
+  .env__done .gift__sig {
+    justify-items: center;
+  }
+  .env__tabs button {
+    white-space: nowrap;
+  }
+  @media (max-width: 480px) {
+    .env__tabs {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    }
+    .env__tabs button {
+      font-size: 14px;
+      padding: 0 6px;
+    }
+  }
+  @media (max-width: 360px) {
+    .env__tabs {
+      grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    }
+    .env__tabs button {
+      font-size: 12.5px;
+      padding: 0 4px;
+    }
   }
   @media (max-width: 900px) {
     .gift__ribbon {

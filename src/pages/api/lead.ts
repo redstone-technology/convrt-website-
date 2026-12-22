@@ -37,10 +37,14 @@ export const POST: APIRoute = async ({ request }) => {
   // Spam trap: a filled hidden field means a bot. Pretend it worked.
   if (clip(body.website)) return json({ ok: true })
 
+  // 'check' = the free Instagram check on the letter page: only a username and a number are needed.
+  const kind = clip(body.kind, 10) === 'check' ? 'check' : 'talk'
+  const instagram = clip(body.instagram, 80).replace(/^@+/, '')
   const name = clip(body.name, 100)
-  const business = clip(body.business, 120)
+  const business = clip(body.business, 120) || (kind === 'check' && instagram ? `@${instagram}` : '')
   const phone = clip(body.phone, 40)
-  if (!name || !business || phone.replace(/\D/g, '').length < 7) return json({ ok: false, error: 'missing_fields' }, 422)
+  const phoneOk = phone.replace(/\D/g, '').length >= 7
+  if (kind === 'check' ? !instagram || !phoneOk : !name || !business || !phoneOk) return json({ ok: false, error: 'missing_fields' }, 422)
 
   const token = process.env.NOTION_TOKEN ?? import.meta.env.NOTION_TOKEN
   const db = process.env.NOTION_DATABASE_ID ?? import.meta.env.NOTION_DATABASE_ID ?? DEFAULT_DB
@@ -56,8 +60,11 @@ export const POST: APIRoute = async ({ request }) => {
     .join(', ')
 
   const notes = [
-    `Source: ${clip(body.lang, 5) === 'ar' ? 'ar.convrt.qa/start (Arabic site)' : 'convrt.qa/start'} (website qualify form, AI Closer)`,
-    `Contact name: ${name}`,
+    clip(body.page, 80)
+      ? `Source: ${clip(body.page, 80)}`
+      : `Source: ${clip(body.lang, 5) === 'ar' ? 'ar.convrt.qa/start (Arabic site)' : 'convrt.qa/start'} (website qualify form, AI Closer)`,
+    kind === 'check' ? 'Wants: the free Instagram check. Send the result on WhatsApp.' : '',
+    `Contact name: ${name || '-'}`,
     `Running ads: ${clip(body.ads, 60) || '-'}`,
     `Business type: ${type || '-'}`,
     `Monthly ad spend: ${clip(body.spend, 60) || '-'}${clip(body.spend, 60) === LOW_BUDGET ? ' (below target budget)' : ''}`,
@@ -85,7 +92,7 @@ export const POST: APIRoute = async ({ request }) => {
         Stage: { select: { name: 'New' } },
         Category: { select: { name: CATEGORY[type] ?? 'Other' } },
         Phone: text(phone),
-        Instagram: text(clip(body.instagram, 80)),
+        Instagram: text(instagram),
         Notes: text(notes),
       },
     }),
