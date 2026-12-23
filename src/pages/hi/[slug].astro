@@ -1,0 +1,838 @@
+---
+// The drop-in envelope pages: convrt.qa/hi/<gym>. One page per gym, built to earn trust:
+// a sample chat with their name on it, what they get, who is behind it, one easy next step.
+import Base from '../../layouts/Base.astro'
+import Logo from '../../components/Logo.astro'
+import { en } from '../../i18n/en'
+import { gyms, WHATSAPP_GYM, CR_NUMBER, type Gym } from '../../i18n/gyms'
+
+export function getStaticPaths() {
+  return gyms.map((g) => ({ params: { slug: g.slug }, props: { g } }))
+}
+const { g } = Astro.props as { g: Gym }
+const t = en
+const initial = g.name.replace(/^The\s+/i, '').charAt(0).toUpperCase()
+const waShow = WHATSAPP_GYM ? `+${WHATSAPP_GYM.replace(/^(\d{3})(\d{4})(\d+)$/, '$1 $2 $3')}` : ''
+const waLink = WHATSAPP_GYM
+  ? `https://wa.me/${WHATSAPP_GYM}?text=${encodeURIComponent(`Hi Eltayeb, I got your letter at ${g.name}.`)}`
+  : ''
+---
+<Base
+  t={t}
+  enPath={`/hi/${g.slug}`}
+  hasAlt={false}
+  nav={false}
+  noindex
+  title={`Get ${g.name} ready for the January rush | Convrt`}
+  description={`A page made for ${g.name}: what it looks like when every message gets a reply in seconds.`}
+>
+  <main class="hi">
+    <header class="wrap hi__bar">
+      <a href="/" class="hi__logo" aria-label="Convrt home"><Logo /></a>
+    </header>
+
+    <section class="wrap hi__hero">
+      <div class="hi__intro">
+        <p class="hi__for">For the team at {g.name}, {g.where}</p>
+        <h1 class="hi__title">Get {g.name} ready for the January rush.</h1>
+        <p class="lede hi__lede">
+          In January, everyone decides to start, and most of them start with a message. This is what it looks like when
+          every one of those messages gets a reply in seconds, even at 11&nbsp;PM.
+        </p>
+        <div class="hi__actions">
+          <a href="#talk" class="btn">Let's talk</a>
+          <span class="hi__soft">A short chat. No pressure.</span>
+        </div>
+      </div>
+
+      <figure class="hi__phone-wrap">
+        <div class="hi__phone" data-chat>
+          <div class="hi__phone-head">
+            <span class="hi__avatar" aria-hidden="true">{initial}</span>
+            <span class="hi__who"><b>{g.handle}</b><small>Instagram</small></span>
+          </div>
+          <ol class="hi__thread" aria-label={`Example chat with ${g.name}`}>
+            {g.chat.map((m, i) => (
+              <li class={`hi__msg hi__msg--${m.from}`} data-i={i}>
+                <p>{m.text}</p>
+                <time>{m.time}</time>
+              </li>
+            ))}
+            <li class="hi__day" data-i={g.chat.length}><span>Next morning, 10:00 AM</span></li>
+            <li class="hi__msg hi__msg--gym hi__msg--follow" data-i={g.chat.length + 1}>
+              <p>{g.followUp}</p>
+              <time>Follow-up</time>
+            </li>
+            <li class="hi__typing" aria-hidden="true"><i></i><i></i><i></i></li>
+          </ol>
+        </div>
+        <figcaption>An example of how it could look for {g.name}.</figcaption>
+      </figure>
+    </section>
+
+    <section class="wrap hi__get">
+      <h2 class="h2">What {g.name} gets</h2>
+      <ul class="hi__cards">
+        <li class="glass">
+          <h3>Every message answered in seconds</h3>
+          <p>Day and night, on Instagram, Facebook and WhatsApp.</p>
+        </li>
+        <li class="glass">
+          <h3>A follow-up when someone goes quiet</h3>
+          <p>People who stop replying get a friendly nudge the next day, so nobody is forgotten.</p>
+        </li>
+        <li class="glass">
+          <h3>An invite to book a first visit</h3>
+          <p>Every chat ends with a clear next step for the customer.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="wrap hi__control">
+      <div>
+        <h2 class="h2">You stay in control</h2>
+        <p class="lede">It works for your team. It never speaks for you without your say.</p>
+      </div>
+      <ul class="hi__checks">
+        <li><span aria-hidden="true"></span>You see every message.</li>
+        <li><span aria-hidden="true"></span>Your team can take over any chat, any time.</li>
+        <li><span aria-hidden="true"></span>It only says what you approve: your prices, your classes, your tone.</li>
+      </ul>
+    </section>
+
+    <section class="wrap">
+      <div class="hi__offer">
+        <p class="hi__offer-big">Your first week is on us.</p>
+        <p class="hi__offer-small">If it doesn't work, you don't pay.</p>
+      </div>
+    </section>
+
+    <section class="wrap hi__talk" id="talk">
+      <div class="hi__me glass">
+        <div class="hi__me-top">
+          <span class="hi__photo" aria-hidden="true">E</span>
+          <div>
+            <p class="hi__me-name">Hi, I'm Eltayeb.</p>
+            <p class="hi__me-role">Founder, Redstone Technology</p>
+          </div>
+        </div>
+        <p class="hi__me-note">
+          I live in Doha, and I build this with a small team here. When you message, you're talking to me, not a call
+          centre.
+        </p>
+        <p class="hi__me-ar" lang="ar" dir="rtl">وتقدر تكلمني بالعربي.</p>
+        <ul class="hi__me-facts">
+          <li>Based in Doha, Qatar</li>
+          {CR_NUMBER && <li>Redstone Technology, CR {CR_NUMBER}</li>}
+          {waShow && (
+            <li>
+              WhatsApp <a href={waLink} dir="ltr">{waShow}</a>
+            </li>
+          )}
+        </ul>
+      </div>
+
+      <div class="hi__form-card glass glass--thick" data-talk>
+        <h2 class="hi__form-title">Let's talk</h2>
+        <ol class="hi__next">
+          <li>Leave your name and number.</li>
+          <li>I message you on WhatsApp.</li>
+          <li>A 15-minute chat. Nothing to sign.</li>
+        </ol>
+        <form novalidate>
+          <label class="hi__field">Your name<input name="name" autocomplete="name" required /><em hidden></em></label>
+          <label class="hi__field">WhatsApp number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+974" required /><em hidden></em></label>
+          <input class="hi__trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button class="btn hi__submit" type="submit">Let's talk</button>
+          <p class="hi__status" role="status" aria-live="polite"></p>
+        </form>
+        <div class="hi__done" hidden tabindex="-1">
+          <span class="hi__tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+          <p>Thank you. I'll message you on WhatsApp soon.</p>
+          <p class="hi__done-sig">Eltayeb</p>
+        </div>
+        <p class="hi__nopush">If it's not for you right now, no problem.{waShow ? ' Keep my number.' : ''}</p>
+      </div>
+    </section>
+
+    <section class="wrap hi__faq">
+      <h2 class="h2">Quick questions</h2>
+      <details>
+        <summary>Will it sound like a robot?</summary>
+        <p>No. We set it up together with your prices, your classes and your tone, and you see how it replies before it goes live.</p>
+      </details>
+      <details>
+        <summary>Can my team take over?</summary>
+        <p>Yes. Any chat, any time. It also hands the chat to your team when a person is needed.</p>
+      </details>
+      <details>
+        <summary>What does it cost?</summary>
+        <p>There's a one-time setup and a monthly support fee. I'll walk you through it in a short call, and your first week is free.</p>
+      </details>
+    </section>
+  </main>
+</Base>
+
+<script is:inline define:vars={{ business: g.name, slug: g.slug }}>
+  // The chat plays once: each reply arrives a moment after a short "typing" cue.
+  const phone = document.querySelector('[data-chat]')
+  if (phone) {
+    const items = [...phone.querySelectorAll('[data-i]')]
+    const typing = phone.querySelector('.hi__typing')
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (still) {
+      items.forEach((el) => el.classList.add('is-in'))
+    } else {
+      phone.classList.add('is-playing')
+      let delay = 500
+      items.forEach((el) => {
+        const reply = el.classList.contains('hi__msg--gym')
+        if (reply) {
+          const at = delay
+          setTimeout(() => {
+            el.before(typing)
+            typing.classList.add('is-on')
+          }, at)
+          delay += 750
+        }
+        const show = delay
+        setTimeout(() => {
+          typing.classList.remove('is-on')
+          el.classList.add('is-in')
+        }, show)
+        delay += el.classList.contains('hi__day') ? 900 : 700
+      })
+    }
+  }
+
+  // "Let's talk": name and number go to the Sales Pipeline in Notion.
+  const box = document.querySelector('[data-talk]')
+  if (box) {
+    const form = box.querySelector('form')
+    const status = form.querySelector('.hi__status')
+    const submit = form.querySelector('button[type="submit"]')
+    const label = submit.textContent
+    const done = box.querySelector('.hi__done')
+    const setErr = (input, text) => {
+      const em = input.closest('label').querySelector('em')
+      input.setAttribute('aria-invalid', text ? 'true' : 'false')
+      em.textContent = text || ''
+      em.hidden = !text
+    }
+    form.addEventListener('input', (e) => {
+      if (e.target.getAttribute('aria-invalid') === 'true') setErr(e.target, '')
+    })
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault()
+      if (submit.disabled) return
+      let first = null
+      form.querySelectorAll('input[required]').forEach((input) => {
+        const v = input.value.trim()
+        let err = v ? '' : 'Please fill this in.'
+        if (!err && input.name === 'phone' && v.replace(/\D/g, '').length < 7) err = 'Please check this number.'
+        setErr(input, err)
+        if (err && !first) first = input
+      })
+      if (first) return first.focus()
+      const data = Object.fromEntries(new FormData(form))
+      const utm = {}
+      new URLSearchParams(location.search).forEach((v, k) => (utm[k] = v))
+      submit.disabled = true
+      submit.textContent = 'Sending…'
+      status.textContent = ''
+      try {
+        const res = await fetch('/api/lead', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            ...data,
+            business,
+            kind: 'talk',
+            page: 'convrt.qa/hi/' + slug + ' (drop-in envelope)',
+            type: 'Gym or fitness studio',
+            lang: 'en',
+            tz: Intl.DateTimeFormat().resolvedOptions().timeZone,
+            utm,
+          }),
+        })
+        const out = await res.json().catch(() => ({}))
+        if (!res.ok || !out.ok) throw new Error(out.error || 'failed')
+        form.hidden = true
+        box.querySelector('.hi__next').hidden = true
+        done.hidden = false
+        done.focus()
+      } catch {
+        status.textContent = "That didn't send. Please try again."
+        submit.disabled = false
+        submit.textContent = label
+      }
+    })
+  }
+</script>
+
+<style>
+  :global(body:has(.hi)) {
+    background-image: var(--grain-page);
+  }
+  :global(body:has(.hi) .grain) {
+    display: none;
+  }
+  .hi {
+    padding-bottom: 40px;
+  }
+  .hi__bar {
+    display: flex;
+    align-items: center;
+    padding-block: 26px 0;
+  }
+  .hi__logo {
+    display: inline-flex;
+    color: var(--ink);
+  }
+
+  /* Hero: words on the left, their chat on the right. */
+  .hi__hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: center;
+    padding-block: clamp(40px, 7vw, 96px) clamp(56px, 8vw, 112px);
+  }
+  .hi__for {
+    margin: 0 0 18px;
+    color: var(--ink-3);
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .hi__title {
+    margin: 0;
+    font-family: var(--display);
+    font-size: clamp(40px, 5.6vw, 76px);
+    line-height: 1;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+  .hi__lede {
+    max-width: 30em;
+    margin: 24px 0 0;
+  }
+  .hi__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 20px;
+    margin-top: 32px;
+  }
+  .hi__soft {
+    color: var(--ink-3);
+    font-size: 15px;
+  }
+
+  .hi__phone-wrap {
+    margin: 0;
+    justify-self: center;
+    width: min(100%, 420px);
+  }
+  .hi__phone {
+    position: relative;
+    padding: 18px 16px 22px;
+    border-radius: 34px;
+    background: #fff;
+    box-shadow: 0 0 0 1px var(--edge-out), var(--lift);
+  }
+  .hi__phone-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 2px 6px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .hi__avatar {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 17px;
+  }
+  .hi__who {
+    display: grid;
+    line-height: 1.2;
+  }
+  .hi__who b {
+    font-size: 15px;
+  }
+  .hi__who small {
+    color: var(--ink-3);
+    font-size: 12.5px;
+  }
+  .hi__thread {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 16px 4px 0;
+    list-style: none;
+  }
+  .hi__msg {
+    display: grid;
+    gap: 4px;
+    max-width: 84%;
+  }
+  .hi__msg p {
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: 20px;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  .hi__msg time {
+    color: var(--ink-3);
+    font-size: 11.5px;
+    padding-inline: 8px;
+  }
+  .hi__msg--them {
+    justify-self: start;
+  }
+  .hi__msg--them p {
+    background: #efeff2;
+    color: var(--ink);
+    border-bottom-left-radius: 6px;
+  }
+  .hi__msg--gym {
+    justify-self: end;
+    text-align: right;
+  }
+  .hi__msg--gym p {
+    background: var(--blue);
+    color: #fff;
+    text-align: left;
+    border-bottom-right-radius: 6px;
+  }
+  .hi__msg--follow time {
+    color: var(--blue);
+    font-weight: 600;
+  }
+  .hi__day {
+    justify-self: center;
+    margin-block: 6px;
+    color: var(--ink-3);
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .hi__day span {
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--glass-inset);
+  }
+  .hi__typing {
+    justify-self: end;
+    display: none;
+    gap: 4px;
+    padding: 12px 14px;
+    border-radius: 20px;
+    background: #efeff2;
+  }
+  .hi__typing i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ink-3);
+    animation: hi-dot 1s infinite var(--ease);
+  }
+  .hi__typing i:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+  .hi__typing i:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+  @keyframes hi-dot {
+    0%,
+    100% {
+      opacity: 0.35;
+      transform: translateY(0);
+    }
+    50% {
+      opacity: 1;
+      transform: translateY(-3px);
+    }
+  }
+  /* While the chat plays, messages wait their turn; their space is kept so nothing jumps. */
+  .hi__phone.is-playing [data-i] {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
+  }
+  .hi__phone.is-playing [data-i].is-in {
+    opacity: 1;
+    transform: none;
+  }
+  .hi__typing.is-on {
+    display: inline-flex;
+  }
+  .hi__phone-wrap figcaption {
+    margin-top: 14px;
+    color: var(--ink-3);
+    font-size: 14px;
+    text-align: center;
+  }
+
+  /* What they get */
+  .hi__get,
+  .hi__control,
+  .hi__faq {
+    padding-block: clamp(48px, 7vw, 96px);
+  }
+  .hi__get .h2,
+  .hi__faq .h2 {
+    max-width: 14em;
+    margin: 0 0 36px;
+  }
+  .hi__cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .hi__cards li {
+    padding: 30px 28px 32px;
+    border-radius: var(--r-m);
+  }
+  .hi__cards h3 {
+    margin: 0 0 10px;
+    font-family: var(--display);
+    font-size: 22px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .hi__cards p {
+    margin: 0;
+    color: var(--ink-2);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  /* Control */
+  .hi__control {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px 64px;
+    align-items: start;
+  }
+  .hi__control .h2 {
+    margin: 0 0 16px;
+  }
+  .hi__control .lede {
+    margin: 0;
+  }
+  .hi__checks {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .hi__checks li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 20px 22px;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 0 0 1px var(--edge-out);
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  .hi__checks span {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    margin-top: 1px;
+    border-radius: 50%;
+    background: var(--lime)
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M6 12.5l4 4L18 8' fill='none' stroke='%231e1c21' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/></svg>")
+      center / 16px no-repeat;
+  }
+
+  /* The offer: the one loud moment on the page. */
+  .hi__offer {
+    margin-block: clamp(24px, 4vw, 48px);
+    padding: clamp(40px, 6vw, 72px) clamp(28px, 5vw, 64px);
+    border-radius: var(--r-xl);
+    background: var(--ink);
+    color: #fff;
+  }
+  .hi__offer-big {
+    margin: 0;
+    font-family: var(--display);
+    font-size: clamp(36px, 5.4vw, 72px);
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+  .hi__offer-small {
+    display: inline-block;
+    margin: 20px 0 0;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--lime);
+    color: var(--ink);
+    font-size: clamp(17px, 1.6vw, 20px);
+    font-weight: 600;
+  }
+
+  /* Talk: who you'd be talking to, next to the form. */
+  .hi__talk {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px;
+    align-items: stretch;
+    padding-block: clamp(48px, 7vw, 96px) 0;
+    scroll-margin-top: 24px;
+  }
+  .hi__me,
+  .hi__form-card {
+    padding: clamp(28px, 3.4vw, 44px);
+  }
+  .hi__me-top {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .hi__photo {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: var(--tint);
+    background-size: cover;
+    background-position: center;
+    color: var(--blue-deep);
+    font-family: var(--display);
+    font-size: 28px;
+    font-weight: 700;
+  }
+  .hi__me-name {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 28px;
+    letter-spacing: -0.03em;
+  }
+  .hi__me-role {
+    margin: 2px 0 0;
+    color: var(--ink-3);
+    font-size: 15px;
+  }
+  .hi__me-note {
+    margin: 24px 0 0;
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+  .hi__me-ar {
+    margin: 10px 0 0;
+    font-family: 'IBM Plex Sans Arabic', var(--body);
+    font-size: 19px;
+    font-weight: 500;
+    text-align: left;
+  }
+  .hi__me-facts {
+    display: grid;
+    gap: 6px;
+    margin: 26px 0 0;
+    padding: 18px 0 0;
+    border-top: 1px solid var(--line);
+    list-style: none;
+    color: var(--ink-2);
+    font-size: 15px;
+  }
+  .hi__me-facts a {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .hi__form-title {
+    margin: 0;
+    font-family: var(--display);
+    font-size: clamp(30px, 3.2vw, 40px);
+    letter-spacing: -0.035em;
+  }
+  .hi__next {
+    display: grid;
+    gap: 6px;
+    margin: 16px 0 24px;
+    padding-left: 22px;
+    color: var(--ink-2);
+    font-size: 16px;
+  }
+  .hi__next[hidden] {
+    display: none;
+  }
+  .hi__form-card form {
+    display: grid;
+    gap: 14px;
+  }
+  .hi__form-card form[hidden] {
+    display: none;
+  }
+  .hi__field {
+    display: grid;
+    gap: 6px;
+    color: var(--ink-2);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .hi__field input {
+    width: 100%;
+    height: 52px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 12px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: inset 0 0 0 1.5px var(--line);
+  }
+  .hi__field input:focus {
+    outline: none;
+    box-shadow: inset 0 0 0 1.5px var(--blue);
+  }
+  .hi__field input[aria-invalid='true'] {
+    box-shadow: inset 0 0 0 1.5px #e5484d;
+  }
+  .hi__field em {
+    color: #d93036;
+    font-size: 13px;
+    font-style: normal;
+  }
+  .hi__trap {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+  .hi__submit {
+    width: 100%;
+    margin-top: 6px;
+  }
+  .hi__submit:disabled {
+    opacity: 0.7;
+    cursor: default;
+  }
+  .hi__status {
+    margin: 0;
+    color: #d93036;
+    font-size: 14px;
+    text-align: center;
+  }
+  .hi__status:empty {
+    display: none;
+  }
+  .hi__done {
+    display: grid;
+    justify-items: start;
+    gap: 14px;
+    padding-top: 20px;
+    outline: none;
+  }
+  .hi__done[hidden] {
+    display: none;
+  }
+  .hi__done p {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  .hi__done .hi__done-sig {
+    font-family: var(--display);
+    font-style: italic;
+    font-weight: 500;
+    color: var(--ink-2);
+  }
+  .hi__tick {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--lime);
+    color: var(--ink);
+  }
+  .hi__tick svg {
+    width: 26px;
+    height: 26px;
+  }
+  .hi__nopush {
+    margin: 22px 0 0;
+    color: var(--ink-3);
+    font-size: 15px;
+  }
+
+  /* FAQ */
+  .hi__faq details {
+    max-width: 760px;
+    border-top: 1px solid var(--line);
+  }
+  .hi__faq details:last-of-type {
+    border-bottom: 1px solid var(--line);
+  }
+  .hi__faq summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 22px 0;
+    font-size: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+  .hi__faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .hi__faq summary::after {
+    content: '+';
+    color: var(--ink-3);
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 1;
+  }
+  .hi__faq details[open] summary::after {
+    content: '−';
+  }
+  .hi__faq details p {
+    margin: 0 0 22px;
+    max-width: 40em;
+    color: var(--ink-2);
+    font-size: 17px;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 900px) {
+    .hi__hero,
+    .hi__control,
+    .hi__talk {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .hi__cards {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 480px) {
+    .hi__msg {
+      max-width: 90%;
+    }
+    .hi__checks li {
+      font-size: 17px;
+    }
+  }
+</style>
