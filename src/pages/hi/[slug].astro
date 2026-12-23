@@ -43,6 +43,7 @@ const waLink = WHATSAPP_GYM
           <a href="#talk" class="btn">Let's talk</a>
           <span class="hi__soft">A short chat. No pressure.</span>
         </div>
+        <p class="hi__proof"><span aria-hidden="true"></span>Already working with <b>fit20 Qatar</b></p>
       </div>
 
       <figure class="hi__phone-wrap">
@@ -123,6 +124,7 @@ const waLink = WHATSAPP_GYM
         <p class="hi__me-ar" lang="ar" dir="rtl">وتقدر تكلمني بالعربي.</p>
         <ul class="hi__me-facts">
           <li>Based in Doha, Qatar</li>
+          <li>Working with fit20 Qatar</li>
           {CR_NUMBER && <li>Redstone Technology, CR {CR_NUMBER}</li>}
           {waShow && (
             <li>
@@ -322,6 +324,28 @@ const waLink = WHATSAPP_GYM
     align-items: center;
     gap: 14px 20px;
     margin-top: 32px;
+  }
+  .hi__proof {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 28px 0 0;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    color: var(--ink-2);
+    font-size: 16px;
+  }
+  .hi__proof span {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--lime)
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M6 12.5l4 4L18 8' fill='none' stroke='%231e1c21' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/></svg>")
+      center / 14px no-repeat;
+  }
+  .hi__proof b {
+    color: var(--ink);
   }
   .hi__soft {
     color: var(--ink-3);
