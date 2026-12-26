@@ -33,7 +33,7 @@ export const gifts: Gift[] = [
   { slug: 'you', lang: 'en', general: true, name: '', business: '', finding: '', video: '' },
   { slug: 'you-ar', lang: 'ar', general: true, name: '', business: '', finding: '', video: '' },
   // The QR code on the New Year envelope letters: convrt.qa/for/new-year.
-  { slug: 'new-year', lang: 'en', general: true, envelope: true, name: '', business: '', finding: '', video: '' },
+  { slug: 'new-year', lang: 'en', general: true, envelope: true, name: '', business: '', finding: '', video: '/vsl/new-year.mp4' },
   {
     slug: 'sample',
     lang: 'en',
