@@ -94,7 +94,7 @@ export const giftCopy = {
         intro: "Leave your number and we'll call you. It takes 10 seconds.",
         name: 'Your name',
         business: 'Business name',
-        phone: 'WhatsApp number',
+        phone: 'Phone number',
         submit: 'Call me',
         done: "Got it. We'll call you soon.",
       },
