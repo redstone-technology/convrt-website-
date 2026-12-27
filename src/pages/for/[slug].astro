@@ -13,7 +13,7 @@ const t = g.lang === 'ar' ? ar : en
 const base = giftCopy[g.lang]
 // General pages swap in their own greeting, letter and WhatsApp text.
 const c = g.general ? { ...base, ...base.general } : base
-// The envelope page has its own words: a short line, then two choices.
+// The envelope page has its own words: a short line, then the "Call me" form.
 const env = g.envelope && 'envelope' in base ? base.envelope : null
 const head = env ? { ...c, title: env.title, description: env.description, hi: env.hi } : c
 // In Arabic, isolate Latin names so punctuation lands on the right side.
@@ -55,12 +55,7 @@ const wa = WHATSAPP
         <svg class="gift__ribbon" viewBox="0 0 1600 800" aria-hidden="true"><path pathLength="1" stroke-width="74" d="M-900 540 C -600 450, -380 690, -90 640 C 200 590, 380 520, 640 565 S 1000 700, 1240 620 S 1500 480, 1700 550 S 2100 700, 2500 600" /></svg>
       {env ? (
       <div class="gift__card glass env" data-env>
-        <div class="env__tabs" role="tablist" aria-label={env.tabs.talk + ' / ' + env.tabs.check}>
-          <button type="button" role="tab" id="tab-talk" aria-controls="panel-talk" aria-selected="true" data-tab="talk">{env.tabs.talk}</button>
-          <button type="button" role="tab" id="tab-check" aria-controls="panel-check" aria-selected="false" tabindex="-1" data-tab="check">{env.tabs.check}</button>
-        </div>
-
-        <form class="env__form" id="panel-talk" role="tabpanel" aria-labelledby="tab-talk" data-kind="talk" novalidate>
+        <form class="env__form" id="panel-talk" data-kind="talk" novalidate>
           <p class="env__intro">{env.talk.intro}</p>
           <label class="env__field">{env.talk.name}<input name="name" autocomplete="name" required /><em hidden></em></label>
           <label class="env__field">{env.talk.business}<input name="business" autocomplete="organization" required /><em hidden></em></label>
@@ -70,19 +65,9 @@ const wa = WHATSAPP
           <p class="env__status" role="status" aria-live="polite"></p>
         </form>
 
-        <form class="env__form" id="panel-check" role="tabpanel" aria-labelledby="tab-check" data-kind="check" novalidate hidden>
-          <p class="env__intro">{env.check.intro}</p>
-          <label class="env__field">{env.check.instagram}<span class="env__at"><span aria-hidden="true">@</span><input name="instagram" autocapitalize="none" autocorrect="off" spellcheck="false" required /></span><em hidden></em></label>
-          <label class="env__field">{env.check.phone}<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+974" required /><em hidden></em></label>
-          <input class="env__trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
-          <button class="btn env__submit" type="submit">{env.check.submit}</button>
-          <p class="env__status" role="status" aria-live="polite"></p>
-        </form>
-
         <div class="env__done" hidden tabindex="-1">
           <span class="env__tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
           <p data-done-talk hidden>{env.talk.done}</p>
-          <p data-done-check hidden>{env.check.done}</p>
           <p class="gift__sig">{c.sign}<span>{c.role}</span></p>
         </div>
       </div>
@@ -176,7 +161,8 @@ const wa = WHATSAPP
           })
           const out = await res.json().catch(() => ({}))
           if (!res.ok || !out.ok) throw new Error(out.error || 'failed')
-          box.querySelector('.env__tabs').hidden = true
+          const tabsEl = box.querySelector('.env__tabs')
+          if (tabsEl) tabsEl.hidden = true
           forms.forEach((f) => (f.hidden = true))
           done.querySelector('[data-done-' + form.dataset.kind + ']').hidden = false
           done.hidden = false
