@@ -91,6 +91,8 @@ const wa = WHATSAPP
 </Base>
 
 <script define:vars={{ msg: env ? { required: env.required, badPhone: env.badPhone, failed: env.failed, sending: env.sending } : null, slug: g.slug }}>
+  // Hand tracking events to the analytics script below (it does nothing until a PostHog key is set)
+  const fire = (name, props) => window.dispatchEvent(new CustomEvent('cv:track', { detail: { name, props } }))
   const box = document.querySelector('[data-env]')
   if (box && msg) {
     const tabs = [...box.querySelectorAll('[role="tab"]')]
@@ -132,15 +134,21 @@ const wa = WHATSAPP
       form.addEventListener('submit', async (e) => {
         e.preventDefault()
         if (submit.disabled) return
+        fire('form_submit_clicked')
         let first = null
+        const bad = []
         form.querySelectorAll('input[required]').forEach((input) => {
           const v = input.value.trim()
           let err = v ? '' : msg.required
           if (!err && input.name === 'phone' && v.replace(/\D/g, '').length < 7) err = msg.badPhone
           setErr(input, err)
+          if (err) bad.push(input.name + (v ? ':invalid' : ':empty'))
           if (err && !first) first = input
         })
-        if (first) return first.focus()
+        if (first) {
+          fire('form_invalid', { fields: bad })
+          return first.focus()
+        }
         const data = Object.fromEntries(new FormData(form))
         submit.disabled = true
         submit.textContent = msg.sending
@@ -167,7 +175,9 @@ const wa = WHATSAPP
           done.querySelector('[data-done-' + form.dataset.kind + ']').hidden = false
           done.hidden = false
           done.focus()
+          fire('lead_submitted', { kind: form.dataset.kind })
         } catch {
+          fire('lead_failed')
           status.textContent = msg.failed
           submit.disabled = false
           submit.textContent = label
@@ -189,6 +199,96 @@ const wa = WHATSAPP
       { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
     )
     seen.observe(ribbon)
+  }
+</script>
+
+<script>
+  // Visit tracking for the letter campaign (PostHog). Off until PUBLIC_POSTHOG_KEY is set in Vercel.
+  // Cookieless, and every input is masked in recordings, so names and numbers are never recorded.
+  import posthog from 'posthog-js'
+
+  const key = import.meta.env.PUBLIC_POSTHOG_KEY
+  const host = import.meta.env.PUBLIC_POSTHOG_HOST || 'https://eu.i.posthog.com'
+  if (key) {
+    const params = new URLSearchParams(location.search)
+    const card = (params.get('src') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40)
+    const base = { card: card || 'none', page: location.pathname }
+    const t0 = performance.now()
+    const state = { videoMax: 0, formStarted: false, submitted: false, sent: false }
+
+    posthog.init(key, {
+      api_host: host,
+      persistence: 'memory',
+      autocapture: true,
+      capture_pageview: false,
+      capture_pageleave: false,
+      session_recording: { maskAllInputs: true },
+    })
+    if (card) posthog.identify('card-' + card, { card })
+    const track = (name, props) => posthog.capture(name, { ...base, ...(props || {}) })
+
+    track('letter_page_opened', { referrer: document.referrer || 'direct' })
+
+    // The video: started, how far they got, finished
+    const video = document.querySelector('.gift__video video, video')
+    if (video) {
+      const marks = [25, 50, 75, 90]
+      const hit = new Set()
+      let started = false
+      video.addEventListener('play', () => {
+        if (!started) { started = true; track('video_started') }
+      })
+      video.addEventListener('timeupdate', () => {
+        if (!video.duration) return
+        const pct = Math.floor((video.currentTime / video.duration) * 100)
+        if (pct > state.videoMax) state.videoMax = pct
+        for (const m of marks) if (pct >= m && !hit.has(m)) { hit.add(m); track('video_progress', { percent: m }) }
+      })
+      video.addEventListener('pause', () => {
+        if (!video.ended) track('video_paused', { at_seconds: Math.round(video.currentTime) })
+      })
+      video.addEventListener('ended', () => track('video_completed'))
+    }
+
+    // The form: seen, started, each field filled
+    const env = document.querySelector('[data-env]')
+    if (env && 'IntersectionObserver' in window) {
+      const seen = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) { track('form_seen'); seen.disconnect() }
+      }, { threshold: 0.4 })
+      seen.observe(env)
+      env.addEventListener('focusin', (e) => {
+        if (!state.formStarted && e.target.matches('input')) {
+          state.formStarted = true
+          track('form_started', { field: e.target.name })
+        }
+      })
+      env.addEventListener('change', (e) => {
+        if (e.target.matches('input') && e.target.value.trim()) track('form_field_filled', { field: e.target.name })
+      })
+    }
+
+    // Events from the form script above
+    window.addEventListener('cv:track', (e) => {
+      const { name, props } = e.detail || {}
+      if (!name) return
+      if (name === 'lead_submitted') state.submitted = true
+      track(name, props)
+    })
+
+    // One summary when they leave
+    const leave = () => {
+      if (state.sent) return
+      state.sent = true
+      track('letter_page_left', {
+        seconds_on_page: Math.round((performance.now() - t0) / 1000),
+        video_max_percent: state.videoMax,
+        form_started: state.formStarted,
+        submitted: state.submitted,
+      })
+    }
+    addEventListener('pagehide', leave)
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') leave() })
   }
 </script>
 
