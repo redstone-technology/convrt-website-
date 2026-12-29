@@ -225,7 +225,9 @@ const wa = WHATSAPP
       capture_pageleave: false,
       session_recording: { maskAllInputs: true },
     })
-    if (card) posthog.identify('card-' + card, { card })
+    // Each visitor stays anonymous and separate; the card tag rides on every event instead.
+    // (Identifying by card would merge everyone who scans the same QR code into one person.)
+    posthog.register({ card: card || 'none' })
     const track = (name, props) => posthog.capture(name, { ...base, ...(props || {}) })
 
     track('letter_page_opened', { referrer: document.referrer || 'direct' })
