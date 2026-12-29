@@ -4,7 +4,7 @@ import Legal from '../components/Legal.astro'
 // (5 August 2026), plus a section for the new website form. Have it checked,
 // or swap in the exact current text, before launch. Meta App Review reads it.
 ---
-<Legal title="Privacy Policy" updated="17 November 2026" enPath="/privacy">
+<Legal title="Privacy Policy" updated="17 December 2026" enPath="/privacy">
   <p>This policy explains what information Convrt collects, how we use it, and the choices you have. Convrt is part of Redstone Technology, based in Doha, Qatar. It covers our website (convrt.qa) and our software platform (app.convrt.qa).</p>
 
   <h2>Who we are</h2>
@@ -28,6 +28,16 @@ import Legal from '../components/Legal.astro'
     <li>Summaries and sentiment labels generated to help the business respond.</li>
   </ul>
   <p>Please do not send sensitive information such as ID numbers, card details or health information in these conversations.</p>
+
+  <h2>For businesses using Convrt</h2>
+  <p>Convrt connects to your business's own Meta app for Instagram, WhatsApp and Facebook. It uses that connection only to read your customers' messages and comments, and to answer them for your business.</p>
+  <ul>
+    <li><strong>What we keep:</strong> the messages, the customer's name and handle, and any attachments they send, so they appear in your dashboard.</li>
+    <li><strong>Your keys:</strong> your own Anthropic key (for AutoConvrt's replies) and your own OpenAI key (for turning voice notes into text) are stored encrypted. Once saved, they are never shown again.</li>
+    <li><strong>Who else sees messages:</strong> message content is sent to Anthropic, and voice notes to OpenAI, using your keys, only to produce replies and transcripts.</li>
+    <li><strong>Never sold:</strong> we do not sell this data or use it for advertising.</li>
+    <li><strong>Deletion:</strong> your business, or any customer who messaged it, can ask us to delete their data. See <a href="/data-deletion">convrt.qa/data-deletion</a>.</li>
+  </ul>
 
   <h2>How we use Meta platform data</h2>
   <p>We use data from Instagram and Facebook only to read incoming messages and comments and to send replies on behalf of the connected business. We follow Meta's Platform Terms and Developer Policies. We do not sell this data, share it with data brokers, or use it for advertising.</p>
