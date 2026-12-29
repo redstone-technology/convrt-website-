@@ -215,7 +215,7 @@ const wa = WHATSAPP
     const card = (params.get('src') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40)
     const base = { card: card || 'none', page: location.pathname }
     const t0 = performance.now()
-    const state = { videoMax: 0, formStarted: false, submitted: false, sent: false }
+    const state = { videoMax: 0, formStarted: false, submitted: false }
 
     posthog.init(key, {
       api_host: host,
@@ -277,10 +277,14 @@ const wa = WHATSAPP
       track(name, props)
     })
 
-    // One summary when they leave
+    // A summary each time they leave the page (phones count full-screen video as leaving),
+    // so the latest one always reflects what really happened. pagehide and visibilitychange
+    // often fire together, so the second within a second is skipped.
+    let lastLeave = 0
     const leave = () => {
-      if (state.sent) return
-      state.sent = true
+      const now = Date.now()
+      if (now - lastLeave < 1000) return
+      lastLeave = now
       track('letter_page_left', {
         seconds_on_page: Math.round((performance.now() - t0) / 1000),
         video_max_percent: state.videoMax,
