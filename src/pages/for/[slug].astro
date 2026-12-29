@@ -203,11 +203,12 @@ const wa = WHATSAPP
 </script>
 
 <script>
-  // Visit tracking for the letter campaign (PostHog). Off until PUBLIC_POSTHOG_KEY is set in Vercel.
+  // Visit tracking for the letter campaign (PostHog, EU region).
   // Cookieless, and every input is masked in recordings, so names and numbers are never recorded.
+  // The project key below is PostHog's public key, made to sit in page code; PUBLIC_POSTHOG_KEY overrides it.
   import posthog from 'posthog-js'
 
-  const key = import.meta.env.PUBLIC_POSTHOG_KEY
+  const key = import.meta.env.PUBLIC_POSTHOG_KEY || 'phc_yPjvuEdNgPgKbPSpj44ZE25k78j5K7X7sdgqHv8PxdVL'
   const host = import.meta.env.PUBLIC_POSTHOG_HOST || 'https://eu.i.posthog.com'
   if (key) {
     const params = new URLSearchParams(location.search)
